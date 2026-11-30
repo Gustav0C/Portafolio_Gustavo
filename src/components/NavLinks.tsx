@@ -11,7 +11,7 @@ type NavLinksProps = {
 };
 
 const links = [
-	{ href: "/", label: "Home", index: "01" },
+	{ href: "/", label: "Inicio", index: "01" },
 	{ href: "/perfil", label: "Perfil", index: "02" },
 	{ href: "/proyectos", label: "Proyectos", index: "03" },
 	{ href: "/contacto", label: "Contacto", index: "04" },

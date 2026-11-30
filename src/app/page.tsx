@@ -50,9 +50,7 @@ export default function Home() {
 						</p>
 
 						<p className={styles.pitch}>
-							Desarrollo aplicaciones web de alto rendimiento con React, Next.js y
-							TypeScript, e integro agentes autónomos de IA y APIs robustas. Foco
-							en arquitectura limpia, tipado estricto y ejecución sin rodeos.
+							Desarrollo aplicaciones web escalables de alto rendimiento con React, Next.js y TypeScript, e integro agentes autónomos de IA y APIs robustas para automatizar procesos y construir productos digitales sin fricción.
 						</p>
 
 						<div className={styles.cta}>
@@ -63,16 +61,10 @@ export default function Home() {
 								Contactar
 							</Link>
 						</div>
-
-						<div className={styles.metaRow}>
-							<span className={styles.metaLabel}>core_stack:</span>
-							<span className={styles.metaStack}>
-								next.js · react · typescript · python · ai
-							</span>
-						</div>
 					</div>
 
 					<div className={styles.heroVisual}>
+						<div className={styles.terminalGlow} aria-hidden="true" />
 						<HomeTerminal />
 					</div>
 				</section>

@@ -1,77 +1,104 @@
 "use client";
 
-import { useEffect, useState, useRef } from "react";
+import { useEffect, useState, useRef, useCallback } from "react";
+import { Check, Copy, Download, Terminal as TerminalIcon } from "lucide-react";
 import GhostAvatar from "./GhostAvatar";
 import styles from "./HomeTerminal.module.css";
 
-interface TerminalLine {
-	prompt?: string;
-	text: string;
-	isLast?: boolean;
+interface TerminalStep {
+	id: string;
+	command: string;
+	outputType: "code" | "status" | "actions";
 }
 
-const lines: TerminalLine[] = [
-	{ prompt: "$", text: " whoami" },
-	{ text: "Gustavo Canales — Full Stack & AI Systems" },
-	{ prompt: "$", text: " cat focus.json" },
-	{ text: '["Next.js", "TypeScript", "React", "AI Agents"]' },
-	{ prompt: "$", text: " echo $STATUS" },
-	{ text: "available_for_hire: true [ica, pe]" },
-	{ prompt: "$", text: "", isLast: true },
+const steps: TerminalStep[] = [
+	{
+		id: "step-1",
+		command: "cat architecture.ts",
+		outputType: "code",
+	},
+	{
+		id: "step-2",
+		command: "npx gcanales --status",
+		outputType: "status",
+	},
+	{
+		id: "step-3",
+		command: "quick_actions",
+		outputType: "actions",
+	},
 ];
 
-const TYPING_SPEED = 30;
+const CV_CONTENT = `GUSTAVO CANALES — FULL STACK ENGINEER & AI INTEGRATOR
+Email: gcanales58@gmail.com
+Ubicación: Ica, Perú (Remoto / Híbrido)
+Portfolio: https://gcanales.is-a.dev
+GitHub: https://github.com/Gustav0C
+LinkedIn: https://www.linkedin.com/in/gscp/
+
+CORE STACK:
+- Frontend: Next.js 16, React 19, TypeScript
+- Backend: Node.js, Python, REST APIs, Microservicios
+- AI: Integración de Agentes Autónomos, LLMs, Tool Calling
+- Arquitectura: Clean Architecture, Tipado Estricto, Testing
+
+EXPERIENCIA & ENFOQUE:
+Desarrollo de aplicaciones web escalables de alto rendimiento y automatización de procesos digitales sin fricción.`;
+
+const TYPING_SPEED = 24;
 
 export default function HomeTerminal() {
-	const [visibleLines, setVisibleLines] = useState<number>(0);
-	const [typedText, setTypedText] = useState("");
-	const [showCursor, setShowCursor] = useState(true);
-	const [done, setDone] = useState(false);
-	const [reducedMotion, setReducedMotion] = useState(false);
-	const [mounted, setMounted] = useState(false);
+	const [activeStepIndex, setActiveStepIndex] = useState<number>(0);
+	const [typedChars, setTypedChars] = useState<number>(0);
+	const [isTyping, setIsTyping] = useState<boolean>(true);
+	const [done, setDone] = useState<boolean>(false);
+	const [reducedMotion, setReducedMotion] = useState<boolean>(false);
+	const [mounted, setMounted] = useState<boolean>(false);
+
+	// Action feedbacks
+	const [copiedEmail, setCopiedEmail] = useState<boolean>(false);
+	const [downloadedCv, setDownloadedCv] = useState<boolean>(false);
+
 	const sectionRef = useRef<HTMLDivElement>(null);
 	const liveRegionRef = useRef<HTMLDivElement>(null);
 
-	const startAnimation = useRef(() => {
-		let lineIndex = 0;
-		let charIndex = 0;
-		let currentText = "";
+	// Handle copy email
+	const handleCopyEmail = useCallback(async () => {
+		try {
+			await navigator.clipboard.writeText("gcanales58@gmail.com");
+			setCopiedEmail(true);
+			setTimeout(() => setCopiedEmail(false), 2500);
+		} catch {
+			// Fallback
+			setCopiedEmail(true);
+			setTimeout(() => setCopiedEmail(false), 2500);
+		}
+	}, []);
 
-		setVisibleLines(1);
+	// Handle download CV
+	const handleDownloadCv = useCallback(() => {
+		try {
+			const blob = new Blob([CV_CONTENT], { type: "text/plain;charset=utf-8" });
+			const url = URL.createObjectURL(blob);
+			const a = document.createElement("a");
+			a.href = url;
+			a.download = "Gustavo_Canales_CV.txt";
+			document.body.appendChild(a);
+			a.click();
+			document.body.removeChild(a);
+			URL.revokeObjectURL(url);
 
-		const interval = setInterval(() => {
-			const line = lines[lineIndex];
+			setDownloadedCv(true);
+			setTimeout(() => setDownloadedCv(false), 2500);
+		} catch {
+			// Fallback: copy profile URL
+			navigator.clipboard?.writeText("https://gcanales.is-a.dev/perfil");
+			setDownloadedCv(true);
+			setTimeout(() => setDownloadedCv(false), 2500);
+		}
+	}, []);
 
-			if (charIndex < line.text.length) {
-				charIndex++;
-				currentText = line.text.slice(0, charIndex);
-				setTypedText(currentText);
-
-				// Announce typed text to screen readers
-				if (liveRegionRef.current) {
-					liveRegionRef.current.textContent = currentText;
-				}
-			} else {
-				// Line complete
-				lineIndex++;
-				charIndex = 0;
-				currentText = "";
-
-				if (lineIndex < lines.length) {
-					setVisibleLines(lineIndex + 1);
-					setTypedText("");
-				} else {
-					clearInterval(interval);
-					setShowCursor(false);
-					setDone(true);
-				}
-			}
-		}, TYPING_SPEED);
-
-		return () => clearInterval(interval);
-	});
-
-	// Check for reduced motion preference - initialize on mount, then subscribe
+	// Check reduced motion preference
 	useEffect(() => {
 		// eslint-disable-next-line react-hooks/set-state-in-effect
 		setMounted(true);
@@ -86,6 +113,7 @@ export default function HomeTerminal() {
 		return () => mediaQuery.removeEventListener("change", handler);
 	}, []);
 
+	// IntersectionObserver for trigger
 	useEffect(() => {
 		const el = sectionRef.current;
 		if (!el) return;
@@ -95,12 +123,9 @@ export default function HomeTerminal() {
 				if (entry.isIntersecting) {
 					observer.disconnect();
 					if (reducedMotion) {
-						// Show all content instantly for reduced motion
-						setVisibleLines(lines.length);
+						setActiveStepIndex(steps.length);
 						setDone(true);
-						setShowCursor(false);
-					} else {
-						startAnimation.current();
+						setIsTyping(false);
 					}
 				}
 			},
@@ -111,7 +136,48 @@ export default function HomeTerminal() {
 		return () => observer.disconnect();
 	}, [reducedMotion]);
 
-	// Render window chrome helper
+	// Typing loop
+	useEffect(() => {
+		if (reducedMotion || !mounted || done) return;
+
+		if (activeStepIndex >= steps.length) {
+			const finishTimer = setTimeout(() => {
+				setDone(true);
+				setIsTyping(false);
+			}, 0);
+			return () => clearTimeout(finishTimer);
+		}
+
+		const currentStep = steps[activeStepIndex];
+
+		if (typedChars < currentStep.command.length) {
+			const timer = setTimeout(() => {
+				setTypedChars((prev) => prev + 1);
+			}, TYPING_SPEED);
+			return () => clearTimeout(timer);
+		} else {
+			// Finished typing this command, wait briefly then show output and proceed to next step
+			const pauseTimer = setTimeout(() => {
+				setIsTyping(false);
+			}, 0);
+
+			const nextTimer = setTimeout(() => {
+				if (activeStepIndex + 1 < steps.length) {
+					setActiveStepIndex((prev) => prev + 1);
+					setTypedChars(0);
+					setIsTyping(true);
+				} else {
+					setDone(true);
+				}
+			}, 280);
+
+			return () => {
+				clearTimeout(pauseTimer);
+				clearTimeout(nextTimer);
+			};
+		}
+	}, [activeStepIndex, typedChars, reducedMotion, mounted, done]);
+
 	const renderHeader = () => (
 		<div className={styles.terminalHeader}>
 			<div className={styles.windowControls} aria-hidden="true">
@@ -120,34 +186,15 @@ export default function HomeTerminal() {
 				<span className={styles.controlDot} />
 			</div>
 			<div className={styles.terminalTitle}>
-				<span>gscp@workstation: ~/portfolio</span>
+				<TerminalIcon size={12} className={styles.termIcon} aria-hidden="true" />
+				<span>gscp@workstation: ~/architecture</span>
 			</div>
-			<div className={styles.sessionBadge} title="Sesión activa">
-				<GhostAvatar size={18} className={styles.headerGhost} />
+			<div className={styles.sessionBadge} title="Sesión activa: gscp">
+				<GhostAvatar size={16} className={styles.headerGhost} />
 			</div>
 		</div>
 	);
 
-	// If reduced motion, render all lines immediately
-	if (mounted && reducedMotion) {
-		return (
-			<div ref={sectionRef} className={styles.terminal}>
-				{renderHeader()}
-				<div className={styles.terminalBody}>
-					{lines.map((line, i) => (
-						<div key={i} className={styles.line}>
-							{line.prompt && (
-								<span className={styles.prompt}>{line.prompt}</span>
-							)}
-							<span>{line.text}</span>
-						</div>
-					))}
-				</div>
-			</div>
-		);
-	}
-
-	// During SSR or before mount, render empty terminal frame
 	if (!mounted) {
 		return (
 			<div ref={sectionRef} className={styles.terminal}>
@@ -161,33 +208,123 @@ export default function HomeTerminal() {
 		<div ref={sectionRef} className={styles.terminal}>
 			{renderHeader()}
 			<div className={styles.terminalBody}>
-				{/* Live region for screen readers */}
 				<div
 					ref={liveRegionRef}
 					aria-live="polite"
 					aria-atomic="true"
 					className={styles.liveRegion}
 				/>
-				{lines.map((line, i) => {
-					const isCurrentlyTyping = i === visibleLines - 1 && !done;
-					const isComplete = i < visibleLines - 1 || done;
-					const isLastLine = i === lines.length - 1;
 
-					if (!isComplete && !isCurrentlyTyping) return null;
+				{steps.map((step, idx) => {
+					// Check if this step has been reached
+					if (idx > activeStepIndex && !done && !reducedMotion) return null;
+
+					const isCurrentStep = idx === activeStepIndex && !done && !reducedMotion;
+					const commandText = isCurrentStep
+						? step.command.slice(0, typedChars)
+						: step.command;
+					const isCommandFinished = !isCurrentStep || typedChars >= step.command.length;
 
 					return (
-						<div key={i} className={styles.line}>
-							{line.prompt && (
-								<span className={styles.prompt}>{line.prompt}</span>
+						<div key={step.id} className={styles.stepBlock}>
+							{/* Command Line */}
+							<div className={styles.commandLine}>
+								<span className={styles.prompt}>$</span>
+								<span className={styles.commandText}>{commandText}</span>
+								{isCurrentStep && isTyping && <span className={styles.cursor} />}
+							</div>
+
+							{/* Output (only show once command is typed) */}
+							{isCommandFinished && (
+								<div className={styles.outputBlock}>
+									{step.outputType === "code" && (
+										<div className={styles.codeOutput}>
+											<span className={styles.codeKeyword}>const</span>{" "}
+											<span className={styles.codeVar}>stack</span> = [
+											<div className={styles.codeArray}>
+												<span className={styles.codeItem}>&quot;Next.js / React&quot;</span>,{" "}
+												<span className={styles.codeItem}>&quot;TypeScript&quot;</span>,{" "}
+												<span className={styles.codeItem}>&quot;AI Agents &amp; LLMs&quot;</span>,{" "}
+												<span className={styles.codeItem}>&quot;Cloud &amp; APIs&quot;</span>
+											</div>
+											];
+										</div>
+									)}
+
+									{step.outputType === "status" && (
+										<div className={styles.statusOutput}>
+											<div className={styles.statusRow}>
+												<span className={styles.statusBullet} />
+												<span className={styles.statusKey}>latency:</span>
+												<span className={styles.statusValHighlight}>24ms (optimal)</span>
+											</div>
+											<div className={styles.statusRow}>
+												<span className={styles.statusKey}>active:</span>
+												<span className={styles.statusProjects}>
+													<span className={styles.tagProject}>./projects/qilqa</span>
+													<span className={styles.tagProject}>./projects/pos-system</span>
+												</span>
+											</div>
+										</div>
+									)}
+
+									{step.outputType === "actions" && (
+										<div className={styles.actionsOutput}>
+											<span className={styles.actionHint}>{"// acciones rápidas:"}</span>
+											<div className={styles.actionsRow}>
+												<button
+													type="button"
+													className={`${styles.actionBtn} ${copiedEmail ? styles.actionBtnSuccess : ""}`}
+													onClick={handleCopyEmail}
+													aria-label="Copiar correo electrónico al portapapeles"
+												>
+													{copiedEmail ? (
+														<>
+															<Check size={13} className={styles.btnIcon} aria-hidden="true" />
+															<span>¡Copiado!</span>
+														</>
+													) : (
+														<>
+															<Copy size={13} className={styles.btnIcon} aria-hidden="true" />
+															<span>copy email</span>
+														</>
+													)}
+												</button>
+
+												<button
+													type="button"
+													className={`${styles.actionBtn} ${downloadedCv ? styles.actionBtnSuccess : ""}`}
+													onClick={handleDownloadCv}
+													aria-label="Descargar currículum vitae"
+												>
+													{downloadedCv ? (
+														<>
+															<Check size={13} className={styles.btnIcon} aria-hidden="true" />
+															<span>¡Descargado!</span>
+														</>
+													) : (
+														<>
+															<Download size={13} className={styles.btnIcon} aria-hidden="true" />
+															<span>download cv</span>
+														</>
+													)}
+												</button>
+											</div>
+										</div>
+									)}
+								</div>
 							)}
-							<span>{isCurrentlyTyping ? typedText : line.text}</span>
-							{isCurrentlyTyping && showCursor && (
-								<span className={styles.cursor} />
-							)}
-							{isLastLine && done && <span className={styles.cursor} />}
 						</div>
 					);
 				})}
+
+				{/* Final prompt with resting cursor */}
+				{done && (
+					<div className={styles.commandLine}>
+						<span className={styles.prompt}>$</span>
+						<span className={styles.cursor} />
+					</div>
+				)}
 			</div>
 		</div>
 	);

@@ -7,7 +7,7 @@ import ThemeToggle from "@/components/ThemeToggle";
 import PageTransition from "@/components/PageTransition";
 import NavLinks from "@/components/NavLinks";
 import MobileNav from "@/components/MobileNav";
-import berkeleyMono from "./fonts";
+import berkeleyMono, { geist } from "./fonts";
 
 export const metadata: Metadata = {
 	metadataBase: new URL("https://gcanales.is-a.dev"),
@@ -79,7 +79,7 @@ export default function RootLayout({
 	children: React.ReactNode;
 }>) {
 	return (
-		<html lang="es" suppressHydrationWarning data-scroll-behavior="smooth" className={berkeleyMono.variable}>
+		<html lang="es" suppressHydrationWarning data-scroll-behavior="smooth" className={`${berkeleyMono.variable} ${geist.variable}`}>
 			<head>
 				<link rel="icon" href="/favicon.ico" />
 				<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
@@ -188,7 +188,7 @@ export default function RootLayout({
 					{/* Navigation */}
 					<nav className={styles.navbar} aria-label="Navegación principal">
 						<div className={styles.navbarInner}>
-							<Link href="/" className={styles.brand} aria-label="Gustavo Canales - Home">
+							<Link href="/" className={styles.brand} aria-label="Gustavo Canales - Inicio">
 								<span className={styles.brandPrompt} aria-hidden="true">
 									~
 								</span>
@@ -196,10 +196,6 @@ export default function RootLayout({
 									/
 								</span>
 								<span className={styles.brandName}>gscp</span>
-								<span className={styles.brandBadge} aria-hidden="true">
-									<span className={styles.brandDot} />
-									<span className={styles.brandStatus}>online</span>
-								</span>
 							</Link>
 							<div className={styles.navRight}>
 								<NavLinks />

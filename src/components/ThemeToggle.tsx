@@ -40,13 +40,10 @@ export default function ThemeToggle() {
       title={`Cambiar a modo ${theme === "dark" ? "claro" : "oscuro"}`}
     >
       {theme === "dark" ? (
-        <Moon className={styles.icon} size={14} aria-hidden="true" />
+        <Moon className={styles.icon} size={16} aria-hidden="true" />
       ) : (
-        <Sun className={styles.icon} size={14} aria-hidden="true" />
+        <Sun className={styles.icon} size={16} aria-hidden="true" />
       )}
-      <span className={styles.themeLabel} aria-hidden="true">
-        {theme === "dark" ? "dark" : "light"}
-      </span>
     </button>
   );
 }
