@@ -260,6 +260,10 @@
 	transition: all var(--transition-fast);
 }
 
+a.actionBtn {
+	text-decoration: none;
+}
+
 .actionBtn:hover {
 	background-color: rgba(255, 255, 255, 0.12);
 	border-color: #38bdf8;

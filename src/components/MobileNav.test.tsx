@@ -39,12 +39,16 @@ describe("MobileNav", () => {
 		expect(screen.getByRole("link", { name: /Perfil/i })).toBeInTheDocument();
 		expect(screen.getByRole("link", { name: /Contacto/i })).toBeInTheDocument();
 
-		// Close via close buttons (first is toggle, second is panel close)
-		const closeButtons = screen.getAllByRole("button", {
+		const closeButton = screen.getByRole("button", {
 			name: "Cerrar menú de navegación",
 		});
-		fireEvent.click(closeButtons[0]);
+		expect(screen.getByRole("dialog")).toContainElement(closeButton);
+		expect(toggleButton).not.toBeVisible();
+		expect(closeButton).toHaveFocus();
+		fireEvent.click(closeButton);
 
+		expect(toggleButton).toBeVisible();
+		expect(toggleButton).toHaveFocus();
 		expect(toggleButton).toHaveAttribute("aria-expanded", "false");
 		expect(
 			screen.queryByRole("link", { name: /Inicio/i }),

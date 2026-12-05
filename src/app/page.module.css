@@ -271,6 +271,11 @@
 		justify-content: center;
 		width: 100%;
 	}
+
+	/* Keep the centered decoration from widening the mobile viewport. */
+	.terminalGlow {
+		width: min(130%, 100vw);
+	}
 }
 
 @media (max-width: 640px) {

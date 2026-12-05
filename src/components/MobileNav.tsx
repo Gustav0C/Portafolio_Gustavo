@@ -16,7 +16,7 @@ const links = [
 export default function MobileNav() {
 	const [isOpen, setIsOpen] = useState(false);
 	const panelRef = useRef<HTMLDivElement>(null);
-	const previousActiveElement = useRef<HTMLElement | null>(null);
+	const triggerRef = useRef<HTMLButtonElement>(null);
 	const pathname = usePathname();
 
 	// Body scroll lock
@@ -38,8 +38,7 @@ export default function MobileNav() {
 		const panel = panelRef.current;
 		if (!panel) return;
 
-		// Store the element that had focus before opening
-		previousActiveElement.current = document.activeElement as HTMLElement;
+		const trigger = triggerRef.current;
 
 		// Get all focusable elements in the panel
 		const focusableElements = panel.querySelectorAll<HTMLElement>(
@@ -71,7 +70,7 @@ export default function MobileNav() {
 		panel.addEventListener("keydown", handleTab);
 		return () => {
 			panel.removeEventListener("keydown", handleTab);
-			previousActiveElement.current?.focus();
+			trigger?.focus();
 		};
 	}, [isOpen]);
 
@@ -90,16 +89,16 @@ export default function MobileNav() {
 	return (
 		<div className={styles.mobileNavWrapper}>
 			<button
+				ref={triggerRef}
 				type="button"
 				className={styles.mobileMenuButton}
+				hidden={isOpen}
 				aria-expanded={isOpen}
-				aria-controls="mobile-nav-panel"
-				aria-label={
-					isOpen ? "Cerrar menú de navegación" : "Abrir menú de navegación"
-				}
-				onClick={() => setIsOpen((prev) => !prev)}
+				aria-controls={isOpen ? "mobile-nav-panel" : undefined}
+				aria-label="Abrir menú de navegación"
+				onClick={() => setIsOpen(true)}
 			>
-				{isOpen ? <X size={18} /> : <Menu size={18} />}
+				<Menu size={18} />
 			</button>
 
 			{isOpen && (

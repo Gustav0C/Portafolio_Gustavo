@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState, useRef, useCallback } from "react";
-import { Check, Copy, Download, Terminal as TerminalIcon } from "lucide-react";
+import { Check, Copy, Download, ExternalLink, Terminal as TerminalIcon } from "lucide-react";
 import GhostAvatar from "./GhostAvatar";
 import styles from "./HomeTerminal.module.css";
 
@@ -29,21 +29,9 @@ const steps: TerminalStep[] = [
 	},
 ];
 
-const CV_CONTENT = `GUSTAVO CANALES — FULL STACK ENGINEER & AI INTEGRATOR
-Email: gcanales58@gmail.com
-Ubicación: Ica, Perú (Remoto / Híbrido)
-Portfolio: https://gcanales.is-a.dev
-GitHub: https://github.com/Gustav0C
-LinkedIn: https://www.linkedin.com/in/gscp/
-
-CORE STACK:
-- Frontend: Next.js 16, React 19, TypeScript
-- Backend: Node.js, Python, REST APIs, Microservicios
-- AI: Integración de Agentes Autónomos, LLMs, Tool Calling
-- Arquitectura: Clean Architecture, Tipado Estricto, Testing
-
-EXPERIENCIA & ENFOQUE:
-Desarrollo de aplicaciones web escalables de alto rendimiento y automatización de procesos digitales sin fricción.`;
+const CV_DOCUMENT = "https://docs.google.com/document/d/17FiS9MjySj_zKfzYZkmDGGrRdjSF2Ep8";
+const CV_VIEW_URL = `${CV_DOCUMENT}/edit?usp=sharing&ouid=117965255400179860083&rtpof=true&sd=true`;
+const CV_DOWNLOAD_URL = `${CV_DOCUMENT}/export?format=pdf`;
 
 const TYPING_SPEED = 24;
 
@@ -57,7 +45,6 @@ export default function HomeTerminal() {
 
 	// Action feedbacks
 	const [copiedEmail, setCopiedEmail] = useState<boolean>(false);
-	const [downloadedCv, setDownloadedCv] = useState<boolean>(false);
 
 	const sectionRef = useRef<HTMLDivElement>(null);
 	const liveRegionRef = useRef<HTMLDivElement>(null);
@@ -72,29 +59,6 @@ export default function HomeTerminal() {
 			// Fallback
 			setCopiedEmail(true);
 			setTimeout(() => setCopiedEmail(false), 2500);
-		}
-	}, []);
-
-	// Handle download CV
-	const handleDownloadCv = useCallback(() => {
-		try {
-			const blob = new Blob([CV_CONTENT], { type: "text/plain;charset=utf-8" });
-			const url = URL.createObjectURL(blob);
-			const a = document.createElement("a");
-			a.href = url;
-			a.download = "Gustavo_Canales_CV.txt";
-			document.body.appendChild(a);
-			a.click();
-			document.body.removeChild(a);
-			URL.revokeObjectURL(url);
-
-			setDownloadedCv(true);
-			setTimeout(() => setDownloadedCv(false), 2500);
-		} catch {
-			// Fallback: copy profile URL
-			navigator.clipboard?.writeText("https://gcanales.is-a.dev/perfil");
-			setDownloadedCv(true);
-			setTimeout(() => setDownloadedCv(false), 2500);
 		}
 	}, []);
 
@@ -291,24 +255,25 @@ export default function HomeTerminal() {
 													)}
 												</button>
 
-												<button
-													type="button"
-													className={`${styles.actionBtn} ${downloadedCv ? styles.actionBtnSuccess : ""}`}
-													onClick={handleDownloadCv}
-													aria-label="Descargar currículum vitae"
+												<a
+													className={styles.actionBtn}
+													href={CV_VIEW_URL}
+													target="_blank"
+													rel="noopener noreferrer"
+													aria-label="Ver currículum vitae (abre en otra pestaña)"
 												>
-													{downloadedCv ? (
-														<>
-															<Check size={13} className={styles.btnIcon} aria-hidden="true" />
-															<span>¡Descargado!</span>
-														</>
-													) : (
-														<>
-															<Download size={13} className={styles.btnIcon} aria-hidden="true" />
-															<span>download cv</span>
-														</>
-													)}
-												</button>
+													<ExternalLink size={13} className={styles.btnIcon} aria-hidden="true" />
+													<span>ver cv</span>
+												</a>
+
+												<a
+													className={styles.actionBtn}
+													href={CV_DOWNLOAD_URL}
+													aria-label="Descargar currículum vitae en PDF"
+												>
+													<Download size={13} className={styles.btnIcon} aria-hidden="true" />
+													<span>descargar cv</span>
+												</a>
 											</div>
 										</div>
 									)}
