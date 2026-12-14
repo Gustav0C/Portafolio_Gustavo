@@ -22,6 +22,62 @@ afterEach(() => {
 });
 
 describe("Contacto A11y", () => {
+	it("presenta un índice editorial y distingue el formulario de los canales directos", () => {
+		render(<Contacto />);
+
+		expect(screen.getByText("04 / Contacto")).toBeVisible();
+		expect(screen.getByRole("heading", { level: 1, name: "Contacto" })).toBeVisible();
+		expect(screen.getByRole("heading", { level: 2, name: "Canales directos" })).toBeVisible();
+		expect(screen.getByRole("form", { name: "Escribime" })).toBeVisible();
+		expect(screen.getByRole("link", { name: "gcanales58@gmail.com" })).toHaveAttribute(
+			"href",
+			"mailto:gcanales58@gmail.com",
+		);
+	});
+
+	it("mantiene el envío pendiente y conserva los campos al recibir un error", async () => {
+		let respond!: (response: Response) => void;
+		const response = new Promise<Response>((resolve) => { respond = resolve; });
+		const fetchMock = vi.spyOn(globalThis, "fetch").mockReturnValueOnce(response);
+		render(<Contacto />);
+
+		const name = screen.getByLabelText("Nombre");
+		const email = screen.getByLabelText("Email");
+		const message = screen.getByLabelText("Mensaje");
+		const values = {
+			name: "Test",
+			email: "a-long-contact-address-for-a-narrow-layout@example.com",
+			message: "Este es un mensaje largo",
+		};
+		fireEvent.change(name, { target: { value: values.name } });
+		fireEvent.change(email, { target: { value: values.email } });
+		fireEvent.change(message, { target: { value: values.message } });
+		fireEvent.click(screen.getByRole("button", { name: "Enviar Mensaje" }));
+
+		expect(screen.getByRole("button", { name: "Enviando..." })).toBeDisabled();
+		expect(fetchMock).toHaveBeenCalledTimes(1);
+		const [endpoint, options] = fetchMock.mock.calls[0];
+		expect(endpoint).toBe("/api/contact");
+		expect(options).toMatchObject({
+			method: "POST",
+			headers: { "Content-Type": "application/json" },
+		});
+		expect(JSON.parse(String(options?.body))).toEqual({
+			...values,
+			website: "",
+			loadTimestamp: expect.any(Number),
+		});
+
+		respond(new Response(JSON.stringify({ error: "No se pudo enviar el mensaje" }), {
+			status: 500,
+		}));
+		expect(await screen.findByRole("alert")).toHaveTextContent("No se pudo enviar el mensaje");
+		expect(screen.getByRole("button", { name: "Enviar Mensaje" })).toBeEnabled();
+		expect(name).toHaveValue(values.name);
+		expect(email).toHaveValue(values.email);
+		expect(message).toHaveValue(values.message);
+	});
+
 	it("asocia errores con inputs mediante aria-describedby y aria-invalid", async () => {
 		render(<Contacto />);
 
