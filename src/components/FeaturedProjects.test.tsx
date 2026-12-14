@@ -100,7 +100,7 @@ describe("FeaturedProjects", () => {
 		render(<FeaturedProjects />);
 
 		expect(
-			screen.getByText("// 03. PROYECTOS DESTACADOS"),
+			screen.getByText("01 / Proyectos destacados"),
 		).toBeInTheDocument();
 		expect(
 			screen.getByRole("heading", {
@@ -108,6 +108,7 @@ describe("FeaturedProjects", () => {
 				name: /Software en Producción & Casos de Estudio/i,
 			}),
 		).toBeInTheDocument();
+		await screen.findByRole("heading", { name: "Test Project One" });
 	});
 
 	it("renders project images with proper alt text", async () => {
@@ -159,7 +160,7 @@ describe("FeaturedProjects", () => {
 		expect(screen.getByText("★ 3")).toBeInTheDocument();
 	});
 
-	it("renders technology tags with > prompt prefix", async () => {
+	it("renders the technologies of each project", async () => {
 		global.fetch = vi.fn().mockResolvedValue({
 			ok: true,
 			json: () => Promise.resolve({ projects: mockProjects, canEdit: false }),
@@ -268,6 +269,22 @@ describe("FeaturedProjects", () => {
 		});
 
 		expect(screen.queryByText("Open Source Tool")).not.toBeInTheDocument();
+	});
+
+	it("treats a private mobile screenshot without a public destination as an illustration", async () => {
+		global.fetch = vi.fn().mockResolvedValue({
+			ok: true,
+			json: () => Promise.resolve({
+				projects: [{ ...mockProjects[0], isPrivate: true, projectType: "mobile", demoUrl: undefined }],
+				canEdit: false,
+			}),
+		});
+
+		render(<FeaturedProjects />);
+
+		const image = await screen.findByRole("img", { name: "Captura del proyecto Test Project One" });
+		expect(image.closest("a")).toBeNull();
+		expect(screen.queryByRole("link", { name: "Repo" })).not.toBeInTheDocument();
 	});
 
 	it("renders repo links pointing to GitHub", async () => {

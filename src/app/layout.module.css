@@ -378,6 +378,90 @@
 	}
 }
 
+/* The editorial shell follows Home, not the shared route theme. */
+.wrapper:has([data-home-editorial]) {
+	--paper: #f3e3d4;
+	--ink: #493328;
+	--muted-ink: #6c5042;
+	--azure: #3155ad;
+	--azure-art: #588def;
+	--rule: #b79c89;
+	--serif: 'Bodoni MT', 'Didot', 'Times New Roman', serif;
+	--home-inset: clamp(1.25rem, 4.5vw, 4rem);
+	background-color: var(--paper);
+}
+
+.wrapper:has([data-home-editorial]) :is(.main, .navbarInner) {
+	padding-inline: var(--home-inset);
+}
+
+.wrapper:has([data-home-editorial]) .navbar {
+	--color-dark: var(--paper);
+	--color-light: var(--ink);
+	--color-gray: var(--muted-ink);
+	--color-text-muted: var(--muted-ink);
+	--color-surface: #ead7c7;
+	--color-accent: var(--azure);
+	--color-border: var(--rule);
+	--color-border-strong: #8c7161;
+	--color-success: #376445;
+}
+
+:global([data-theme="dark"]) .wrapper:has([data-home-editorial]) .navbar {
+	--color-dark: #35261f;
+	--color-light: var(--paper);
+	--color-gray: #d7bfae;
+	--color-text-muted: var(--color-gray);
+	--color-surface: #493328;
+	--color-accent: #a6c3ff;
+	--color-border: #755c4f;
+	--color-border-strong: #a88e7d;
+	--color-success: #a4d5ad;
+}
+
+.wrapper:has([data-home-editorial]) .navbar::before {
+	background-color: var(--color-dark);
+	-webkit-backdrop-filter: none;
+	backdrop-filter: none;
+}
+
+.wrapper:has([data-home-editorial]) .brand {
+	gap: 0.4rem;
+	padding-inline: 0.35rem;
+	font: italic 400 1.75rem/1.15 var(--serif);
+}
+
+.wrapper:has([data-home-editorial]) .brandSlash {
+	display: none;
+}
+
+.wrapper:has([data-home-editorial]) .brandPrompt {
+	font-size: 0;
+}
+
+.wrapper:has([data-home-editorial]) .brandPrompt::before {
+	content: '✳';
+	font: 400 0.95rem/1 var(--font-mono);
+}
+
+.wrapper:has([data-home-editorial]) .navLink {
+	min-height: 42px;
+	padding-inline: 0.7rem;
+	border: 0;
+	border-radius: 0;
+	background-color: transparent;
+}
+
+.wrapper:has([data-home-editorial]) .navIndex {
+	padding: 0;
+	border: 0;
+	background-color: transparent;
+}
+
+.wrapper:has([data-home-editorial]) .navLinkActive {
+	box-shadow: inset 0 -2px var(--color-accent);
+}
+
 /* Footer */
 .footer {
 	background-color: var(--color-dark);
