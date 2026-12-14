@@ -23,7 +23,7 @@ function projectFormat(project: Project) {
 
 const formatLabels = { mobile: "Aplicación móvil", system: "Sistema / API", web: "Aplicación web" };
 
-export default function FeaturedProjects() {
+export default function FeaturedProjects({ locale = "es" }: { locale?: "es" | "en" }) {
 	const [projects, setProjects] = useState<Project[] | null>(null);
 
 	useEffect(() => {
@@ -112,7 +112,7 @@ export default function FeaturedProjects() {
 						);
 					})}
 					<div className={styles.links}>
-						<Link href="/proyectos">Ver más proyectos &rarr;</Link>
+						<Link href={locale === "en" ? "/en/projects" : "/proyectos"}>{locale === "en" ? "More projects" : "Ver más proyectos"} &rarr;</Link>
 					</div>
 				</>
 			)}
