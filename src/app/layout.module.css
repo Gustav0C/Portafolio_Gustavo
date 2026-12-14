@@ -163,6 +163,8 @@
 }
 
 .navIndex {
+	width: 1rem;
+	text-align: center;
 	color: var(--color-text-muted);
 	font-size: 0.6875rem;
 }
@@ -171,19 +173,29 @@
 	color: inherit;
 }
 
-.navLink:hover {
+.navLinkActive {
+	position: relative;
 	color: var(--color-light);
-	text-decoration: underline;
-	text-underline-offset: 0.28em;
 }
 
-.navLinkActive {
-	color: var(--color-light);
-	box-shadow: inset 0 -2px var(--color-accent);
+.navLinkActive::after {
+	content: '';
+	position: absolute;
+	inset-inline: 0.7rem;
+	bottom: 3px;
+	height: 2px;
+	background: var(--color-accent);
 }
 
 .navLinkActive .navIndex {
 	color: var(--color-accent);
+	font-size: 1rem;
+	line-height: 1;
+}
+
+.wrapper .navLinks .navLink:hover {
+	color: var(--color-accent);
+	translate: none;
 }
 
 .mobileNavWrapper {
@@ -507,6 +519,36 @@
 	font-size: 0.75rem;
 	color: var(--color-text-muted);
 	margin: 0;
+}
+
+/* Motion never controls content visibility or focus. */
+@media (prefers-reduced-motion: no-preference) {
+	.wrapper :is(a, button, input, textarea, select) {
+		transition: color 150ms ease, background-color 150ms ease, border-color 150ms ease,
+			translate 170ms ease-out, scale 100ms ease-out;
+	}
+
+	.wrapper :is(a, button:enabled):active { scale: 0.98; }
+
+	.mobileMenuPanel {
+		animation: slideDrawer 220ms cubic-bezier(0.22, 1, 0.36, 1);
+	}
+
+	.main :is(article, [role='status']) {
+		animation: arrive 280ms ease-out;
+	}
+}
+
+@media (prefers-reduced-motion: no-preference) and (hover: hover) and (pointer: fine) {
+	.wrapper :is(a, button:enabled):hover { translate: 0 -2px; }
+}
+
+@keyframes slideDrawer {
+	from { transform: translateX(1.5rem); opacity: 0.45; }
+}
+
+@keyframes arrive {
+	from { opacity: 0.6; transform: translateY(6px); }
 }
 
 /* Mobile Responsive */

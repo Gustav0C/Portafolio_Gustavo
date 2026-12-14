@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import type { Metadata } from "next";
 import FeaturedProjects from "@/components/FeaturedProjects";
+import PortraitArtwork from "./PortraitArtwork";
 import styles from "./page.module.css";
 
 export const metadata: Metadata = {
@@ -65,7 +66,7 @@ export default function Home() {
 				</div>
 
 				<figure className={styles.plate}>
-					<div className={styles.artwork}>
+					<PortraitArtwork>
 						<div className={styles.portrait}>
 							<Image
 								src="/home-portrait-cutout.webp"
@@ -76,7 +77,7 @@ export default function Home() {
 								unoptimized
 							/>
 						</div>
-					</div>
+					</PortraitArtwork>
 					<figcaption className={styles.caption}>
 						<span>Ica, Perú</span>
 						<span>Disponible para proyectos</span>

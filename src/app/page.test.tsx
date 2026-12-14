@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 
-import { render, screen, within } from "@testing-library/react";
+import { fireEvent, render, screen, within } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
 import Home from "./page";
 
@@ -20,6 +20,18 @@ describe("Editorial home", () => {
 		const projects = screen.getByRole("region", { name: "Proyectos destacados" });
 		const services = screen.getByRole("region", { name: "Cómo puedo ayudarte" });
 		expect(projects.compareDocumentPosition(services) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+	});
+
+	it("tracks the mouse relative to the portrait and resets on exit", () => {
+		render(<Home />);
+		const artwork = screen.getByRole("img", { name: "Retrato de Gustavo Canales" }).parentElement!.parentElement!;
+		vi.spyOn(artwork, "getBoundingClientRect").mockReturnValue(new DOMRect(100, 50, 400, 400));
+		fireEvent.mouseMove(artwork, { clientX: 400, clientY: 150 });
+		expect(artwork.style.getPropertyValue("--portrait-x")).toBe("0.5");
+		expect(artwork.style.getPropertyValue("--portrait-y")).toBe("-0.5");
+		fireEvent.mouseLeave(artwork);
+		expect(artwork.style.getPropertyValue("--portrait-x")).toBe("");
+		expect(artwork.style.getPropertyValue("--portrait-y")).toBe("");
 	});
 
 	it("keeps the existing project and contact destinations and makes the CV directly available", () => {

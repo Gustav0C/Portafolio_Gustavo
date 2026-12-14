@@ -33,11 +33,12 @@ export default function NavLinks({
 					<li key={href}>
 						<Link
 							href={href}
+							aria-current={isActive ? "page" : undefined}
 							className={`${styles.navLink} ${isActive ? styles.navLinkActive : ""}`}
 							onClick={onNavigate}
 						>
 							<span className={styles.navIndex} aria-hidden="true">
-								{index}
+								{isActive ? "✳" : index}
 							</span>
 							<span className={styles.navLabel}>{label}</span>
 						</Link>
