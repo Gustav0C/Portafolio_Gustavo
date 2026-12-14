@@ -25,6 +25,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
 			changeFrequency: "weekly",
 			priority: 0.8,
 		},
+		{ url: `${BASE_URL}/proyectos/mikui`, lastModified },
+		{ url: `${BASE_URL}/proyectos/qilqa`, lastModified },
 		{
 			url: `${BASE_URL}/contacto`,
 			lastModified,

@@ -1,0 +1,114 @@
+.scene {
+	container-type: inline-size;
+	isolation: isolate;
+	position: relative;
+	width: 100%;
+	min-width: 0;
+	overflow: hidden;
+	border-radius: 0.65rem;
+	background: #e4def1;
+}
+
+.art {
+	position: absolute;
+	inset: 0;
+	pointer-events: none;
+	color: #821838;
+}
+
+.art::before {
+	content: '';
+	position: absolute;
+	inset: 50% auto auto 50%;
+	width: 72%;
+	aspect-ratio: 1;
+	translate: -50% -50%;
+	border-radius: 50%;
+	background: #f4edf9;
+}
+
+.cloche, .spark, .smallSpark { position: absolute; }
+.cloche { width: 11%; left: 13%; top: 8%; rotate: -12deg; }
+.spark { right: 13%; top: 14%; font-size: 6cqw; }
+.smallSpark { right: 10%; top: 12%; font-size: 3cqw; }
+
+.devices {
+	position: relative;
+	display: grid;
+	align-items: center;
+	min-height: 83cqw;
+	padding-left: 7%;
+}
+
+.devices:focus-visible { outline-offset: -4px; }
+
+.laptop {
+	width: 76cqw;
+	transform: perspective(150cqw) rotateY(6deg) rotateX(3deg);
+}
+
+.screen {
+	position: relative;
+	padding: 1.8cqw 1.2cqw 2.2cqw;
+	border-radius: 1.75cqw 1.75cqw 0 0;
+	background: #251e2b;
+	border: 0.25cqw solid #756e81;
+}
+
+.screen::before {
+	content: '';
+	position: absolute;
+	top: 0.58cqw;
+	left: 50%;
+	width: 0.62cqw;
+	aspect-ratio: 1;
+	border-radius: 50%;
+	background: #8d8196;
+}
+
+.devices img { display: block; width: 100%; height: auto; }
+
+.base {
+	width: 112%;
+	margin-left: -6%;
+	height: 2.3cqw;
+	border-radius: 0.4cqw 0.4cqw 3cqw 3cqw;
+	border-bottom: 0.7cqw solid #807a86;
+	background: #bebbc4;
+	box-shadow: 0 2.1cqw 2.4cqw #452f5d40;
+}
+
+.base::after {
+	content: '';
+	display: block;
+	margin-inline: auto;
+	width: 16%;
+	height: 0.85cqw;
+	border-radius: 0 0 1cqw 1cqw;
+	background: #77717a;
+}
+
+.phone {
+	position: absolute;
+	right: 5%;
+	bottom: 12%;
+	width: 23cqw;
+	padding: 0.8cqw;
+	background: #271d27;
+	border-radius: 3cqw;
+	box-shadow: 0.5cqw 0.2cqw #756e81, 0 2.8cqw 3cqw -1cqw #43294466;
+	transform: perspective(100cqw) rotateY(-8deg) rotateZ(8deg);
+}
+
+.phone img { border-radius: 2.25cqw; }
+
+@media (prefers-reduced-motion: no-preference) and (hover: hover) and (pointer: fine) {
+	.phone, .laptop, .cloche, .spark {
+		transition: transform 380ms cubic-bezier(0.22, 1, 0.36, 1);
+	}
+
+	.scene:is(:hover, :focus-within) .laptop { transform: perspective(150cqw) translateY(-1cqw) rotateY(1deg); }
+	.scene:is(:hover, :focus-within) .phone { transform: perspective(100cqw) translateY(-2cqw) rotateY(-3deg) rotateZ(3deg); }
+	.scene:is(:hover, :focus-within) .cloche { transform: translateY(-1cqw) rotate(-6deg); }
+	.scene:is(:hover, :focus-within) .spark { transform: rotate(25deg); }
+}
