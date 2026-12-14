@@ -70,7 +70,7 @@ Security headers (CSP, X-Frame-Options, etc.) are set via `async headers()` in `
 `Ctrl + Alt + 9` reveals the admin token prompt on `/proyectos`. Token is stored in `localStorage`. Server checks `PROJECTS_ADMIN_TOKEN` env var. Writes are **disabled in production** (`NODE_ENV === "production"` returns 403).
 
 ### Design system reference
-See `DESIGN.md` for full design tokens. Berkeley Mono is the sole typeface (via Fontshare), not Geist as the README states. No shadows, no gradients — flat terminal aesthetic.
+See `DESIGN.md` for the editorial design tokens consumed by route styles. Use serif display, Geist for body copy, and Berkeley Mono for navigation and metadata. The theme switch adjusts the shared chrome, while the page canvas stays cream.
 
 ### SEO files — two layers exist
 Dynamic: `src/app/sitemap.ts` + `src/app/robots.ts` (Next.js metadata route conventions).
