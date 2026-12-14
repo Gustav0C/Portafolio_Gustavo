@@ -2,9 +2,12 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
+import CaseLink from "./CaseLink";
 import Image from "next/image";
 import type { Project } from "@/features/projects/types";
 import { fetchProjects } from "@/features/projects/api";
+import MikuiShowcase, { MIKUI_ID } from "./MikuiShowcase";
+import QilqaShowcase, { QILQA_ID } from "./QilqaShowcase";
 import styles from "./FeaturedProjects.module.css";
 
 function projectFormat(project: Project) {
@@ -71,6 +74,7 @@ export default function FeaturedProjects() {
 										</ul>
 									)}
 									<div className={styles.links}>
+										<CaseLink id={project.id} />
 										{project.demoUrl && <a href={project.demoUrl} target="_blank" rel="noreferrer">Demo &rarr;</a>}
 										{hasPublicRepo && <a href={project.githubUrl} target="_blank" rel="noreferrer">Repo</a>}
 										{!project.isPrivate && project.stars > 0 && <span className={styles.kicker}>★ {project.stars}</span>}
@@ -78,7 +82,21 @@ export default function FeaturedProjects() {
 									</div>
 								</div>
 
-								{project.image && (
+								{project.image && project.id === MIKUI_ID ? (
+									<MikuiShowcase
+										className={styles.showcase}
+										src={project.image}
+										title={project.title}
+										alt={`Captura del proyecto ${project.title}`}
+									/>
+								) : project.image && project.id === QILQA_ID ? (
+									<QilqaShowcase
+										className={styles.showcase}
+										title={project.title}
+										view="dashboard"
+										alt={`Captura del proyecto ${project.title}`}
+									/>
+								) : project.image && (
 									<div className={`${styles.plate} ${format === "mobile" ? styles.mobilePlate : ""}`}>
 										<div className={styles.capture}>
 											<Image

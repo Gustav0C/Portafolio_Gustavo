@@ -91,8 +91,10 @@
 
 .links a:hover { color: var(--ink); }
 
+.showcase,
+.plate { grid-area: plate; }
+
 .plate {
-	grid-area: plate;
 	display: grid;
 	min-width: 0;
 	place-items: center;

@@ -4,6 +4,7 @@ import { fireEvent, render, screen, within } from "@testing-library/react";
 import { expect, it, vi } from "vitest";
 import type { Project } from "@/features/projects/types";
 import Proyectos from "./page";
+import { fetchProjects } from "@/features/projects/api";
 
 vi.mock("@/features/projects/api", () => ({
 	fetchProjects: vi.fn(async () => ({ projects, canEdit: false })),
@@ -38,6 +39,35 @@ const projects: Project[] = [
 		projectType: "mobile",
 	},
 ];
+
+it("presenta la pantalla de Mikui sin un enlace vacío y conserva los otros proyectos móviles", async () => {
+	const mikui = { ...projects[1], id: "1793469351560", title: "Mikui", image: "/projects/mikui.png", githubUrl: "", demoUrl: "" };
+	vi.mocked(fetchProjects).mockResolvedValueOnce({ projects: [mikui, projects[1]], canEdit: false });
+	render(<Proyectos />);
+
+	const figure = await screen.findByRole("figure", { name: "Mikui" });
+	const image = within(figure).getByRole("img", { name: "Mikui - Captura de app móvil" });
+	expect(decodeURIComponent(image.getAttribute("src") ?? "")).toContain(mikui.image);
+	expect(image.closest("a")).toBeNull();
+	expect(screen.getByRole("link", { name: "Ver caso de estudio de Mikui" })).toHaveAttribute("href", "/proyectos/mikui");
+	expect(within(figure).getByRole("img", { name: "Mikui: ruta al restaurante en el mapa" })).toBeVisible();
+	expect(screen.getByRole("img", { name: "Aplicación de pedidos - Captura de app móvil" }).closest("a")).toHaveAttribute("href", projects[1].demoUrl);
+});
+
+it("muestra el panel de Qilqa con su carta móvil y mantiene el acceso a la demo", async () => {
+	const qilqa = { ...projects[1], id: "1793468998560", title: "Qilqa", projectType: "web" as const };
+	vi.mocked(fetchProjects).mockResolvedValueOnce({ projects: [qilqa], canEdit: false });
+	render(<Proyectos />);
+
+	const figure = await screen.findByRole("figure", { name: "Qilqa" });
+	const dashboard = within(figure).getByRole("img", { name: "Qilqa - Captura de pantalla" });
+	const menu = within(figure).getByRole("img", { name: "Qilqa: carta digital en el celular" });
+	expect(decodeURIComponent(dashboard.getAttribute("src") ?? "")).toContain("003300");
+	expect(decodeURIComponent(menu.getAttribute("src") ?? "")).toContain("004143");
+	expect(dashboard.closest("a")).toHaveAttribute("href", qilqa.demoUrl);
+	expect(screen.getByRole("link", { name: "Ver caso de estudio de Qilqa" })).toHaveAttribute("href", "/proyectos/qilqa");
+	expect(screen.getByRole("link", { name: "Ver demo de Qilqa" })).toHaveAttribute("href", qilqa.demoUrl);
+});
 
 it("lista los proyectos en orden editorial y anuncia el filtro seleccionado", async () => {
 	render(<Proyectos />);

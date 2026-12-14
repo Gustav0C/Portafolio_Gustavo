@@ -23,9 +23,18 @@ The theme switch changes the header, mobile drawer and footer between paper and 
 - **Inicio:** captioned portrait, selected work, numbered services and a contact callout.
 - **Perfil:** portrait and biography followed by experience, skills and education separated by rules.
 - **Proyectos:** imagery carries the presentation; use restrained frames and maintain each capture's aspect ratio. Keep filters visible and separate from admin controls.
+- **Case studies:** `/proyectos/mikui` and `/proyectos/qilqa` pair a product challenge with a selectable gallery and two engineering decisions. Pair Mikui's numbered steps with a full phone frame. Give Qilqa's dashboard and site a full-width browser frame, switching to a phone for the menu. Start with “El desafío”. Selecting a step replaces the introduction with the step title and a brief explanation, timed to the image reveal without shifting the controls. Keep each image uncropped, expandable and paired with its step counter and caption. Use a real screenshot for each choice, with a descriptive label, caption and alt text. Do not present demo data as measured outcomes.
 - **Contacto:** direct channels and the message form share a row on desktop and stack on mobile. Keep input focus, sending, error and success easy to distinguish.
 
 Use real screenshots in `public/projects/` for the project imagery. Inicio and Perfil share a separate, optimized transparent WebP; `public/perfil.webp` remains the original.
+
+## Product imagery and movement
+
+Mikui pairs the app home with a smaller restaurant route map. The original feed cover is replaced visually by the updated home screenshot; new admin covers still take precedence. The rewards pass and food illustrations are decorative.
+
+Qilqa pairs the customer's mobile menu with a laptop. Both Inicio and Proyectos show the restaurant dashboard on the laptop. The demo link opens the website. Both compositions use the supplied captures under `public/projects/Mikui/` and `public/projects/Qilqa/`. Keep each screen readable without a pointer or animation. Editor previews and other projects retain their generic device layouts.
+
+Route changes, newly mounted results, and the mobile drawer use short entrances. Hover feedback is for precise pointers only. Keep movement optional with `prefers-reduced-motion`, and never hide content while waiting for an animation.
 
 ## Verification
 

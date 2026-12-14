@@ -2,6 +2,9 @@
 
 import { useEffect, useState, useRef } from "react";
 import Image from "next/image";
+import CaseLink from "@/components/CaseLink";
+import MikuiShowcase, { MIKUI_ID } from "@/components/MikuiShowcase";
+import QilqaShowcase, { QILQA_ID } from "@/components/QilqaShowcase";
 import { ExternalLink, Plus, Trash2, Code, Upload, Sparkles, Pencil } from "lucide-react";
 import styles from "./page.module.css";
 import type { Project } from "@/features/projects/types";
@@ -365,7 +368,20 @@ export default function Proyectos() {
 		return (
 			<article key={project.id} className={styles.card}>
 				{/* Screenshot Header: Phone (Mobile), Terminal (System/API), Laptop (Web) */}
-				{project.image && (
+				{project.image && project.id === MIKUI_ID ? (
+					<MikuiShowcase
+						src={project.image}
+						title={project.title}
+						alt={`${project.title} - Captura de app móvil`}
+					/>
+				) : project.image && project.id === QILQA_ID ? (
+					<QilqaShowcase
+						title={project.title}
+						view="dashboard"
+						alt={`${project.title} - Captura de pantalla`}
+						demoUrl={project.demoUrl}
+					/>
+				) : project.image && (
 					deviceType === "mobile" ? (
 						<a
 							href={project.demoUrl || (project.githubUrl && !project.isPrivate ? project.githubUrl : "#")}
@@ -539,6 +555,7 @@ export default function Proyectos() {
 
 					<div className={styles.cardFooter}>
 						<div className={styles.links}>
+							<CaseLink id={project.id} className={styles.link} />
 							{/* Only show GitHub link if repo is public */}
 							{project.githubUrl && !project.isPrivate && (
 								<a

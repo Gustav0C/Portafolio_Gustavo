@@ -111,6 +111,42 @@ describe("FeaturedProjects", () => {
 		await screen.findByRole("heading", { name: "Test Project One" });
 	});
 
+	it("features the current Mikui screenshot in its own product composition", async () => {
+		const mikui = { ...mockProjects[0], id: "1793469351560", title: "Mikui", image: "/projects/mikui.png", projectType: "mobile", isPrivate: true, demoUrl: "" };
+		global.fetch = vi.fn().mockResolvedValue({
+			ok: true,
+			json: () => Promise.resolve({ projects: [mikui], canEdit: false }),
+		});
+		render(<FeaturedProjects />);
+		const figure = await screen.findByRole("figure", { name: "Mikui" });
+		const image = screen.getByRole("img", { name: "Captura del proyecto Mikui" });
+		expect(figure).toContainElement(image);
+		expect(decodeURIComponent(image.getAttribute("src") ?? "")).toContain(mikui.image);
+		expect(image.closest("a")).toBeNull();
+		const route = screen.getByRole("img", { name: "Mikui: ruta al restaurante en el mapa" });
+		expect(figure).toContainElement(route);
+		expect(screen.getByRole("link", { name: "Ver caso de estudio de Mikui" })).toHaveAttribute("href", "/proyectos/mikui");
+		expect(decodeURIComponent(route.getAttribute("src") ?? "")).toContain("005241_Mikui");
+	});
+
+	it("shows Qilqa's dashboard and mobile menu together, retaining the demo", async () => {
+		const qilqa = { ...mockProjects[0], id: "1793468998560", title: "Qilqa", isPrivate: true };
+		global.fetch = vi.fn().mockResolvedValue({
+			ok: true,
+			json: () => Promise.resolve({ projects: [qilqa], canEdit: false }),
+		});
+		render(<FeaturedProjects />);
+		const figure = await screen.findByRole("figure", { name: "Qilqa" });
+		const web = screen.getByRole("img", { name: "Captura del proyecto Qilqa" });
+		const menu = screen.getByRole("img", { name: "Qilqa: carta digital en el celular" });
+		expect(figure).toContainElement(web);
+		expect(screen.getByRole("link", { name: "Ver caso de estudio de Qilqa" })).toHaveAttribute("href", "/proyectos/qilqa");
+		expect(figure).toContainElement(menu);
+		expect(decodeURIComponent(web.getAttribute("src") ?? "")).toContain("003300");
+		expect(decodeURIComponent(menu.getAttribute("src") ?? "")).toContain("004143");
+		expect(screen.getByText("Demo →")).toHaveAttribute("href", qilqa.demoUrl);
+	});
+
 	it("renders project images with proper alt text", async () => {
 		global.fetch = vi.fn().mockResolvedValue({
 			ok: true,
