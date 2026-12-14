@@ -10,7 +10,7 @@ const screens = {
 
 const menu = "/projects/Qilqa/Screenshot_20261214-004143_Chrome (1) (1).png";
 
-type Props = {
+type Props = { locale?: "es" | "en";
 	title: string;
 	view: keyof typeof screens;
 	alt: string;
@@ -18,7 +18,7 @@ type Props = {
 	demoUrl?: string;
 };
 
-export default function QilqaShowcase({ title, view, alt, className, demoUrl }: Props) {
+export default function QilqaShowcase({ locale = "es", title, view, alt, className, demoUrl }: Props) {
 	const devices = (
 		<>
 			<div className={styles.laptop}>
@@ -28,7 +28,7 @@ export default function QilqaShowcase({ title, view, alt, className, demoUrl }: 
 				<div className={styles.base} aria-hidden="true" />
 			</div>
 			<div className={styles.phone}>
-				<Image src={menu} alt="Qilqa: carta digital en el celular" width={1220} height={2270} sizes="(max-width: 740px) 22vw, 124px" />
+				<Image src={menu} alt={locale === "en" ? "Qilqa: digital menu on a phone" : "Qilqa: carta digital en el celular"} width={1220} height={2270} sizes="(max-width: 740px) 22vw, 124px" />
 			</div>
 		</>
 	);
@@ -44,7 +44,7 @@ export default function QilqaShowcase({ title, view, alt, className, demoUrl }: 
 				<span className={styles.smallSpark}>✦</span>
 			</div>
 			{demoUrl ? (
-				<a className={styles.devices} href={demoUrl} target="_blank" rel="noopener noreferrer" aria-label={`Ver proyecto ${title}`}>
+				<a className={styles.devices} href={demoUrl} target="_blank" rel="noopener noreferrer" aria-label={locale === "en" ? `View ${title}` : `Ver proyecto ${title}`}>
 					{devices}
 				</a>
 			) : (

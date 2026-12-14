@@ -4,6 +4,7 @@ import { fireEvent, render, screen, within } from "@testing-library/react";
 import { expect, it, vi } from "vitest";
 import type { Project } from "@/features/projects/types";
 import Proyectos from "./page";
+import Projects from "@/app/en/projects/page";
 import { fetchProjects } from "@/features/projects/api";
 
 vi.mock("@/features/projects/api", () => ({
@@ -39,6 +40,17 @@ const projects: Project[] = [
 		projectType: "mobile",
 	},
 ];
+
+it("keeps English filters, descriptions and case links together", async () => {
+	const mikui = { ...projects[1], id: "1793469351560", title: "Mikui" };
+	vi.mocked(fetchProjects).mockResolvedValueOnce({ projects: [mikui, projects[0]], canEdit: false });
+	render(<Projects />);
+	expect(await screen.findByRole("link", { name: "Read the Mikui case study" })).toHaveAttribute("href", "/en/projects/mikui");
+	expect(screen.getByText(/discover local restaurants/i)).toBeVisible();
+	fireEvent.click(screen.getByRole("button", { name: /Open Source/ }));
+	expect(screen.queryByText("Mikui")).toBeNull();
+	expect(screen.getByText(projects[0].description)).toBeVisible();
+});
 
 it("presenta la pantalla de Mikui sin un enlace vacío y conserva los otros proyectos móviles", async () => {
 	const mikui = { ...projects[1], id: "1793469351560", title: "Mikui", image: "/projects/mikui.png", githubUrl: "", demoUrl: "" };

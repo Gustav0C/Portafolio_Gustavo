@@ -8,15 +8,15 @@ const originalCover = "/projects/1793513664993-Screenshot_20261031-125453_Mikui.
 const homeScreen = "/projects/Mikui/Screenshot_20261214-005206_Mikui.png";
 const mapScreen = "/projects/Mikui/Screenshot_20261214-005241_Mikui.png";
 
-type Props = { src: string; alt: string; title: string; className?: string };
+type Props = { locale?: "es" | "en"; src: string; alt: string; title: string; className?: string };
 
-export default function MikuiShowcase({ src, alt, title, className }: Props) {
+export default function MikuiShowcase({ locale = "es", src, alt, title, className }: Props) {
 	return (
 		<figure className={`${styles.scene} ${className ?? ""}`} aria-label={title}>
 			<div className={styles.art} aria-hidden="true">
 				<div className={styles.pass}>
 					<strong>Mikui</strong>
-					<span>Recompensas</span>
+					<span>{locale === "en" ? "Rewards" : "Recompensas"}</span>
 					<div>✦ ✦ ✦ ✦ ✧</div>
 				</div>
 				<svg className={styles.chili} viewBox="0 0 90 90" fill="none">
@@ -42,7 +42,7 @@ export default function MikuiShowcase({ src, alt, title, className }: Props) {
 				<Image src={src === originalCover ? homeScreen : src} alt={alt} width={1220} height={2712} sizes="(max-width: 480px) 45vw, 224px" />
 			</div>
 			<div className={styles.mapPhone}>
-				<Image src={mapScreen} alt="Mikui: ruta al restaurante en el mapa" width={1220} height={2712} sizes="(max-width: 480px) 27vw, 148px" />
+				<Image src={mapScreen} alt={locale === "en" ? "Mikui: route to the restaurant" : "Mikui: ruta al restaurante en el mapa"} width={1220} height={2712} sizes="(max-width: 480px) 27vw, 148px" />
 			</div>
 		</figure>
 	);
