@@ -552,7 +552,19 @@
 }
 
 /* Mobile Responsive */
-@media (max-width: 640px) {
+.languages {
+	display: flex;
+	align-items: center;
+	font: 0.8125rem var(--font-mono);
+	color: var(--color-accent);
+}
+.languages > * { padding: 0.65rem 0.35rem; }
+.languages > :first-child { border-right: 1px solid var(--color-border); }
+.languages a { color: var(--color-gray); text-decoration: none; }
+.languages a:hover, .languages a:focus-visible { color: var(--color-accent); text-decoration: underline; }
+.languages span { font-weight: 700; }
+
+@media (max-width: 820px) {
 	.navLinks {
 		display: none;
 	}
@@ -573,7 +585,7 @@
 	}
 }
 
-@media (min-width: 641px) {
+@media (min-width: 821px) {
 	.mobileBackdrop,
 	.mobileMenuPanel {
 		display: none !important;

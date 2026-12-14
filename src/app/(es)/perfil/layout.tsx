@@ -1,3 +1,4 @@
+import { languages } from "@/lib/i18n";
 import type { Metadata } from "next";
 import { SchemaScript } from "@/components/SchemaScript";
 import { profileData } from "@/data/profile";
@@ -14,6 +15,7 @@ export const metadata: Metadata = {
     type: "profile",
   },
   alternates: {
+    languages: languages("profile"),
     canonical: "https://gcanales.is-a.dev/perfil",
   },
 };

@@ -1,23 +1,20 @@
 "use client";
 
+import { activeRoute, navigation, type Locale } from "@/lib/i18n";
+
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Menu, X } from "lucide-react";
 import styles from "@/app/layout.module.css";
 
-const links = [
-	{ href: "/", label: "Inicio", index: "01" },
-	{ href: "/perfil", label: "Perfil", index: "02" },
-	{ href: "/proyectos", label: "Proyectos", index: "03" },
-	{ href: "/contacto", label: "Contacto", index: "04" },
-];
-
-export default function MobileNav() {
+export default function MobileNav({ locale = "es" }: { locale?: Locale }) {
+	const en = locale === "en";
 	const [isOpen, setIsOpen] = useState(false);
 	const panelRef = useRef<HTMLDivElement>(null);
 	const triggerRef = useRef<HTMLButtonElement>(null);
 	const pathname = usePathname();
+	const links = navigation(locale);
 
 	// Body scroll lock
 	useEffect(() => {
@@ -95,7 +92,7 @@ export default function MobileNav() {
 				hidden={isOpen}
 				aria-expanded={isOpen}
 				aria-controls={isOpen ? "mobile-nav-panel" : undefined}
-				aria-label="Abrir menú de navegación"
+				aria-label={en ? "Open navigation menu" : "Abrir menú de navegación"}
 				onClick={() => setIsOpen(true)}
 			>
 				<Menu size={18} />
@@ -117,30 +114,30 @@ export default function MobileNav() {
 						id="mobile-nav-panel"
 						role="dialog"
 						aria-modal="true"
-						aria-label="Menú de navegación"
+						aria-label={en ? "Navigation menu" : "Menú de navegación"}
 					>
 						<div className={styles.mobilePanelHeader}>
 							<span className={styles.mobilePanelTag}>
-								{"// NAVEGACIÓN"}
+								{en ? "// NAVIGATION" : "// NAVEGACIÓN"}
 							</span>
 							<button
 								type="button"
 								className={styles.mobileMenuButton}
-								aria-label="Cerrar menú de navegación"
+								aria-label={en ? "Close navigation menu" : "Cerrar menú de navegación"}
 								onClick={() => setIsOpen(false)}
 							>
 								<X size={18} />
 							</button>
 						</div>
 
-						<nav className={styles.mobileNavLinks} aria-label="Navegación principal móvil">
+						<nav className={styles.mobileNavLinks} aria-label={en ? "Mobile navigation" : "Navegación principal móvil"}>
 							{links.map(({ href, label, index }) => {
-								const isActive =
-									href === "/" ? pathname === "/" : pathname.startsWith(href);
+								const isActive = activeRoute(pathname, href, locale);
 								return (
 									<Link
 										key={href}
 										href={href}
+										aria-current={isActive ? "page" : undefined}
 										className={`${styles.mobileNavItem} ${isActive ? styles.mobileNavItemActive : ""}`}
 										onClick={() => setIsOpen(false)}
 									>
@@ -161,7 +158,7 @@ export default function MobileNav() {
 						<div className={styles.mobilePanelFooter}>
 							<div className={styles.mobilePanelStatus}>
 								<span className={styles.statusDot} aria-hidden="true" />
-								<span>ONLINE · ICA, PERÚ</span>
+								<span>{en ? "ONLINE · ICA, PERU" : "ONLINE · ICA, PERÚ"}</span>
 							</div>
 							<div className={styles.mobilePanelLinks}>
 								<a

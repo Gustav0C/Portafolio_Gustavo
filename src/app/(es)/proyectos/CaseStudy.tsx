@@ -1,3 +1,4 @@
+import { languages } from "@/lib/i18n";
 import type { Metadata } from "next";
 import Link from "next/link";
 import Gallery, { type Screen } from "./Gallery";
@@ -8,7 +9,7 @@ type Product = "Mikui" | "Qilqa";
 export function caseMetadata(name: Product, description: string): Metadata {
 	const url = `https://gcanales.is-a.dev/proyectos/${name.toLowerCase()}`;
 	const title = `${name} · Caso de estudio | Gustavo Canales`;
-	return { title, description, alternates: { canonical: url },
+	return { title, description, alternates: { canonical: url, languages: languages(name === "Mikui" ? "mikui" : "qilqa") },
 		openGraph: { title, description, url, type: "article" },
 		twitter: { title, description, card: "summary" } };
 }

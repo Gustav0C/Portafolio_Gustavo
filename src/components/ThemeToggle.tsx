@@ -6,7 +6,7 @@ import styles from "./ThemeToggle.module.css";
 
 type Theme = "dark" | "light";
 
-export default function ThemeToggle() {
+export default function ThemeToggle({ locale = "es" }: { locale?: "es" | "en" }) {
   // Always start with "dark" to match SSR output
   const [theme, setTheme] = useState<Theme>("dark");
 
@@ -32,12 +32,15 @@ export default function ThemeToggle() {
     localStorage.setItem("theme", newTheme);
   };
 
+  const label = locale === "en"
+    ? `Switch to ${theme === "dark" ? "light" : "dark"} mode`
+    : `Cambiar a modo ${theme === "dark" ? "claro" : "oscuro"}`;
   return (
     <button
       onClick={toggleTheme}
       className={styles.toggle}
-      aria-label={`Cambiar a modo ${theme === "dark" ? "claro" : "oscuro"}`}
-      title={`Cambiar a modo ${theme === "dark" ? "claro" : "oscuro"}`}
+      aria-label={label}
+      title={label}
     >
       {theme === "dark" ? (
         <Moon className={styles.icon} size={16} aria-hidden="true" />

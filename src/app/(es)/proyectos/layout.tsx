@@ -1,3 +1,4 @@
+import { languages } from "@/lib/i18n";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
@@ -12,6 +13,7 @@ export const metadata: Metadata = {
     type: "website",
   },
   alternates: {
+    languages: languages("projects"),
     canonical: "https://gcanales.is-a.dev/proyectos",
   },
 };

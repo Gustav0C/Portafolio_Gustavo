@@ -1,3 +1,4 @@
+import { languages } from "@/lib/i18n";
 import type { Metadata } from "next";
 import { SchemaScript } from "@/components/SchemaScript";
 
@@ -12,6 +13,7 @@ export const metadata: Metadata = {
     type: "website",
   },
   alternates: {
+    languages: languages("contact"),
     canonical: "https://gcanales.is-a.dev/contacto",
   },
 };

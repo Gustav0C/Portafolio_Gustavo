@@ -3,7 +3,7 @@ import { fireEvent, render, screen } from "@testing-library/react";
 import { expect, it } from "vitest";
 import Mikui, { metadata as mikui } from "./mikui/page";
 import Qilqa, { metadata as qilqa } from "./qilqa/page";
-import sitemap from "../sitemap";
+import sitemap from "@/app/sitemap";
 
 it.each([
 	{ Page: Mikui, name: "Mikui", metadata: mikui, first: "005206", next: "005230", label: "El restaurante", tech: "Leaflet" },

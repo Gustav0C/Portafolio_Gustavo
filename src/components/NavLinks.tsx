@@ -1,34 +1,31 @@
 "use client";
 
+import { activeRoute, navigation, type Locale } from "@/lib/i18n";
+
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import styles from "@/app/layout.module.css";
 
 type NavLinksProps = {
+	locale?: Locale;
 	className?: string;
 	onNavigate?: () => void;
 	id?: string;
 };
 
-const links = [
-	{ href: "/", label: "Inicio", index: "01" },
-	{ href: "/perfil", label: "Perfil", index: "02" },
-	{ href: "/proyectos", label: "Proyectos", index: "03" },
-	{ href: "/contacto", label: "Contacto", index: "04" },
-];
-
 export default function NavLinks({
+	locale = "es",
 	className = "",
 	onNavigate,
 	id,
 }: NavLinksProps) {
 	const pathname = usePathname();
+	const links = navigation(locale);
 
 	return (
 		<ul id={id} className={`${styles.navLinks} ${className}`.trim()}>
 			{links.map(({ href, label, index }) => {
-				const isActive =
-					href === "/" ? pathname === "/" : pathname.startsWith(href);
+				const isActive = activeRoute(pathname, href, locale);
 				return (
 					<li key={href}>
 						<Link

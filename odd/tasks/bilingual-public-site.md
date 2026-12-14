@@ -1,0 +1,21 @@
+# Bilingual public portfolio
+Branch: redesign/editorial-home · Local only · Baseline 9530d53
+
+## Specs
+S1. «perfecto sigamos con lo que me dijiste para mejorar en la app, creo que habia algo de EN/ES , hoy en dia tenerlo en español e ingles es lo mejor»
+S2. «Todo el portafolio (recomendado)» — «Las seis páginas públicas, incluidos los casos de estudio, el catálogo, el formulario, la navegación y los metadatos. Mantengo las capturas originales y el panel de administración en español.»
+S3. «Guardalos en commits locales separados (recomendado)» — «Dejo una base recuperable en la rama de rediseño y después separo los cambios bilingües. No hago push ni publico nada.»
+
+## Tasks
+T1 S1–S3 · Static locale roots, routes, switch, navigation, metadata and sitemap · inline · in progress · commit pending
+T2 S1–S2 · Home and profile · worker · pending · commit pending
+T3 S1–S2 · Public catalog and featured projects · worker · pending · commit pending
+T4 S1–S2 · Case studies · worker · pending · commit pending
+T5 S1–S2 · Contact · worker · pending · commit pending
+T6 S1–S3 · Integrated build, tests and browser verification · inline · pending · commit pending
+
+## Log
+L1. perfecto sigamos con lo que me dijiste para mejorar en la app, creo que habia algo de EN/ES , hoy en dia tenerlo en español e ingles es lo mejor
+L2. Todo el portafolio (recomendado)
+L3. Guardalos en commits locales separados (recomendado)
+L4. Prior approved navigation and motion 6eeca7a, galleries and product captures 290e2c5, links and showcases 9530d53. The gallery commit exceeded 400 lines (694 including both device components). No remote delivery.

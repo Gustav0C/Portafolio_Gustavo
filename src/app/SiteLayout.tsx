@@ -1,3 +1,5 @@
+import { routes, type Locale } from "@/lib/i18n";
+import LanguageSwitch from "@/components/LanguageSwitch";
 import type { Metadata } from "next";
 import Script from "next/script";
 import "./globals.css";
@@ -73,13 +75,16 @@ export const metadata: Metadata = {
 	},
 };
 
-export default function RootLayout({
+export default function SiteLayout({
+	locale,
 	children,
 }: Readonly<{
+	locale: Locale;
 	children: React.ReactNode;
 }>) {
+	const en = locale === "en";
 	return (
-		<html lang="es" suppressHydrationWarning data-scroll-behavior="smooth" className={`${berkeleyMono.variable} ${geist.variable}`}>
+		<html lang={locale} suppressHydrationWarning data-scroll-behavior="smooth" className={`${berkeleyMono.variable} ${geist.variable}`}>
 			<head>
 				<link rel="icon" href="/favicon.ico" />
 				<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
@@ -106,7 +111,7 @@ export default function RootLayout({
 							url: "https://gcanales.is-a.dev",
 							logo: "https://gcanales.is-a.dev/og-image.png",
 							description:
-								"Portafolio profesional de Gustavo Canales - Desarrollador Full Stack",
+								en ? "Gustavo Canales – Full Stack Developer Portfolio" : "Portafolio profesional de Gustavo Canales - Desarrollador Full Stack",
 							sameAs: [
 								"https://github.com/Gustav0C",
 								"https://www.linkedin.com/in/gscp/",
@@ -170,7 +175,7 @@ export default function RootLayout({
 									"@type": "ListItem",
 									position: 1,
 									name: "Home",
-									item: "https://gcanales.is-a.dev/",
+									item: en ? "https://gcanales.is-a.dev/en" : "https://gcanales.is-a.dev/",
 								},
 							],
 						}),
@@ -182,21 +187,22 @@ export default function RootLayout({
 					href="#main-content"
 					className={styles.skipLink}
 				>
-					Saltar al contenido principal
+					{en ? "Skip to main content" : "Saltar al contenido principal"}
 				</a>
 				<div className={styles.wrapper}>
 					{/* Navigation */}
-					<nav className={styles.navbar} aria-label="Navegación principal">
+					<nav className={styles.navbar} aria-label={en ? "Main navigation" : "Navegación principal"}>
 						<div className={styles.navbarInner}>
-							<Link href="/" className={styles.brand} aria-label="Gustavo Canales - Inicio">
+							<Link href={routes.home[locale]} className={styles.brand} aria-label={en ? "Gustavo Canales - Home" : "Gustavo Canales - Inicio"}>
 								<span className={styles.brandMark} aria-hidden="true">✳</span>
 								<span className={styles.brandName}>gscp</span>
 							</Link>
 							<div className={styles.navRight}>
-								<NavLinks />
+								<NavLinks locale={locale} />
 								<div className={styles.navControls}>
-									<ThemeToggle />
-									<MobileNav />
+									<LanguageSwitch locale={locale} />
+									<ThemeToggle locale={locale} />
+									<MobileNav locale={locale} />
 								</div>
 							</div>
 						</div>
@@ -213,41 +219,41 @@ export default function RootLayout({
 							<div className={styles.footerGrid}>
 								{/* Col 1: Identity */}
 								<div className={styles.footerBrandCol}>
-									<Link href="/" className={styles.footerBrand} aria-label="Gustavo Canales - Inicio">
+									<Link href={routes.home[locale]} className={styles.footerBrand} aria-label={en ? "Gustavo Canales - Home" : "Gustavo Canales - Inicio"}>
 										<span className={styles.brandMark} aria-hidden="true">✳</span>
 										Gustavo Canales
 									</Link>
 									<p className={styles.footerRole}>
-										Desarrollo full stack e integración de IA
+										{en ? "Full-stack development and AI integration" : "Desarrollo full stack e integración de IA"}
 									</p>
 									<div className={styles.footerStatus}>
 										<span className={styles.statusDot} aria-hidden="true" />
-										<span>Disponible para proyectos · Ica, Perú</span>
+										<span>{en ? "Available for projects · Ica, Peru" : "Disponible para proyectos · Ica, Perú"}</span>
 									</div>
 								</div>
 
 								{/* Col 2: Navigation */}
-								<nav className={styles.footerNavCol} aria-label="Navegación pie de página">
-									<span className={styles.footerColHeading}>Navegación</span>
+								<nav className={styles.footerNavCol} aria-label={en ? "Footer navigation" : "Navegación pie de página"}>
+									<span className={styles.footerColHeading}>{en ? "Navigation" : "Navegación"}</span>
 									<ul className={styles.footerColList}>
 										<li>
-											<Link href="/" className={styles.footerNavLink}>
-												Inicio
+											<Link href={routes.home[locale]} className={styles.footerNavLink}>
+												{en ? "Home" : "Inicio"}
 											</Link>
 										</li>
 										<li>
-											<Link href="/proyectos" className={styles.footerNavLink}>
-												Proyectos
+											<Link href={routes.projects[locale]} className={styles.footerNavLink}>
+												{en ? "Projects" : "Proyectos"}
 											</Link>
 										</li>
 										<li>
-											<Link href="/perfil" className={styles.footerNavLink}>
-												Perfil
+											<Link href={routes.profile[locale]} className={styles.footerNavLink}>
+												{en ? "Profile" : "Perfil"}
 											</Link>
 										</li>
 										<li>
-											<Link href="/contacto" className={styles.footerNavLink}>
-												Contacto
+											<Link href={routes.contact[locale]} className={styles.footerNavLink}>
+												{en ? "Contact" : "Contacto"}
 											</Link>
 										</li>
 									</ul>
@@ -255,7 +261,7 @@ export default function RootLayout({
 
 								{/* Col 3: Channels */}
 								<div className={styles.footerNavCol}>
-									<span className={styles.footerColHeading}>Canales</span>
+									<span className={styles.footerColHeading}>{en ? "Channels" : "Canales"}</span>
 									<ul className={styles.footerColList}>
 										<li>
 											<a
