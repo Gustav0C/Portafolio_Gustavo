@@ -7,44 +7,33 @@ import styles from "./page.module.css";
 export default function Perfil() {
 	return (
 		<div className={styles.profile}>
-			{/* Identity Header */}
 			<header className={styles.header}>
-				<div className={styles.avatarWrapper}>
-					<div className={styles.avatar}>
-						<Image
-							src={profileData.avatarUrl}
-							alt={`${profileData.name} - ${profileData.role}`}
-							fill
-							sizes="140px"
-							priority
-							className={styles.avatarImage}
-						/>
+				<figure className={styles.portrait}>
+					<div className={styles.plate}>
+						<div className={styles.avatar}>
+							<Image
+								src="/home-portrait-cutout.webp"
+								alt={`${profileData.name} - ${profileData.role}`}
+								width={730}
+								height={860}
+								preload
+								unoptimized
+								className={styles.avatarImage}
+							/>
+						</div>
 					</div>
-					<div className={styles.avatarStatus} aria-label="Estado activo">
-						<span className={styles.statusDot} aria-hidden="true" />
-						<span>{profileData.statusBadge}</span>
-					</div>
-				</div>
+					<figcaption className={styles.caption}>
+						<span>{profileData.handle}</span>
+						{profileData.statusBadge}
+					</figcaption>
+				</figure>
 
-				<div className={styles.identity}>
-					<div className={styles.statusBadge}>
-						<span className={styles.statusDot} aria-hidden="true" />
-						<span className={styles.statusText}>
-							{profileData.status} · {profileData.location.toUpperCase()}
-						</span>
-					</div>
-
+				<div>
+					<p className={styles.eyebrow}>
+						{profileData.status} · {profileData.location}
+					</p>
 					<h1 className={styles.name}>{profileData.name}</h1>
 					<p className={styles.role}>{profileData.role}</p>
-
-					<div className={styles.promptLine} aria-hidden="true">
-						<span className={styles.promptSymbol}>&gt;</span>
-						<span className={styles.promptCommand}>
-							{profileData.handle} --status=active --domain=fullstack+ai
-						</span>
-					</div>
-
-					<p className={styles.bio}>{profileData.bio}</p>
 
 					<div className={styles.actions}>
 						<Link href="/contacto" className={styles.btnPrimary}>
@@ -88,20 +77,27 @@ export default function Perfil() {
 				</div>
 			</header>
 
-			{/* Telemetry Bar */}
-			<section className={styles.telemetryBar} aria-label="Telemetría de perfil">
-				{profileData.telemetry.map((item) => (
-					<div key={item.label} className={styles.telemetryItem}>
-						<span className={styles.telemetryLabel}>{item.label}</span>
-						<span className={styles.telemetryValue}>{item.value}</span>
-					</div>
-				))}
+			<section className={styles.section} aria-labelledby="bio-heading">
+				<div className={styles.sectionHeader}>
+					<h2 id="bio-heading" className={styles.sectionTitle}>Biografía</h2>
+					<p className={styles.bio}>{profileData.bio}</p>
+				</div>
+				<section aria-label="Telemetría de perfil">
+					<dl className={styles.telemetryBar}>
+						{profileData.telemetry.map((item) => (
+							<div key={item.label} className={styles.telemetryItem}>
+								<dt className={styles.telemetryLabel}>{item.label}</dt>
+								<dd>{item.value}</dd>
+							</div>
+						))}
+					</dl>
+				</section>
 			</section>
 
 			{/* Engineering Philosophy Section */}
 			<section className={styles.section} aria-labelledby="principles-heading">
 				<div className={styles.sectionHeader}>
-					<span className={styles.sectionTag}>{"// 01. FILOSOFÍA DE INGENIERÍA"}</span>
+					<span className={styles.sectionTag}>01 · Filosofía de ingeniería</span>
 					<h2 id="principles-heading" className={styles.sectionTitle}>
 						Criterio &amp; Filosofía Técnica
 					</h2>
@@ -115,7 +111,7 @@ export default function Perfil() {
 						<article key={principle.id} className={styles.principleCard}>
 							<div className={styles.principleHeader}>
 								<span className={styles.principleIndex}>
-									{principle.index} {"//"}
+									{principle.index}
 								</span>
 								<h3 className={styles.principleTitle}>{principle.title}</h3>
 							</div>
@@ -128,7 +124,7 @@ export default function Perfil() {
 			{/* Experience Section */}
 			<section className={styles.section} aria-labelledby="experience-heading">
 				<div className={styles.sectionHeader}>
-					<span className={styles.sectionTag}>{"// 02. TRAYECTORIA PROFESIONAL"}</span>
+					<span className={styles.sectionTag}>02 · Trayectoria profesional</span>
 					<h2 id="experience-heading" className={styles.sectionTitle}>
 						Experiencia &amp; Trayectoria
 					</h2>
@@ -145,8 +141,8 @@ export default function Perfil() {
 								<span className={styles.timelineLocation}>{item.location}</span>
 							</div>
 
-							<div className={styles.timelineBody}>
-								<div className={styles.timelineHeader}>
+							<div>
+								<div>
 									<h3 className={styles.timelineRole}>{item.role}</h3>
 									<p className={styles.timelineCompany}>{item.company}</p>
 								</div>
@@ -154,10 +150,7 @@ export default function Perfil() {
 								<ul className={styles.highlightsList}>
 									{item.highlights.map((highlight, idx) => (
 										<li key={idx} className={styles.highlightItem}>
-											<span className={styles.bulletSymbol} aria-hidden="true">
-												&gt;
-											</span>
-											<span>{highlight}</span>
+											{highlight}
 										</li>
 									))}
 								</ul>
@@ -178,7 +171,7 @@ export default function Perfil() {
 			{/* Technical Arsenal Section */}
 			<section className={styles.section} aria-labelledby="skills-heading">
 				<div className={styles.sectionHeader}>
-					<span className={styles.sectionTag}>{"// 03. ARSENAL TÉCNICO & DOMINIO"}</span>
+					<span className={styles.sectionTag}>03 · Arsenal técnico &amp; dominio</span>
 					<h2 id="skills-heading" className={styles.sectionTitle}>
 						Arsenal Técnico
 					</h2>
@@ -190,10 +183,10 @@ export default function Perfil() {
 				<div className={styles.skillsGrid}>
 					{profileData.skills.map((category) => (
 						<article key={category.id} className={styles.skillCategoryCard}>
-							<div className={styles.categoryHeader}>
+							<div>
 								<div className={styles.categoryTitleGroup}>
 									<span className={styles.categoryIndex}>
-										{category.index} {"//"}
+										{category.index}
 									</span>
 									<h3 className={styles.categoryTitle}>{category.title}</h3>
 								</div>
@@ -221,7 +214,7 @@ export default function Perfil() {
 			{/* Education Section */}
 			<section className={styles.section} aria-labelledby="education-heading">
 				<div className={styles.sectionHeader}>
-					<span className={styles.sectionTag}>{"// 04. FORMACIÓN & APRENDIZAJE"}</span>
+					<span className={styles.sectionTag}>04 · Formación &amp; aprendizaje</span>
 					<h2 id="education-heading" className={styles.sectionTitle}>
 						Educación &amp; Formación
 					</h2>
@@ -236,7 +229,7 @@ export default function Perfil() {
 							<div className={styles.educationMeta}>
 								<span className={styles.educationPeriod}>{item.period}</span>
 							</div>
-							<div className={styles.educationContent}>
+							<div>
 								<h3 className={styles.educationTitle}>{item.title}</h3>
 								<p className={styles.educationInstitution}>{item.institution}</p>
 								<p className={styles.educationDesc}>{item.description}</p>
@@ -246,15 +239,12 @@ export default function Perfil() {
 				</div>
 			</section>
 
-			{/* Contact & Availability Terminal Card */}
+			{/* Contact and availability */}
 			<section className={styles.dispatchSection} aria-labelledby="dispatch-heading">
 				<div className={styles.dispatchCard}>
 					<div className={styles.dispatchHeader}>
-						<span className={styles.dispatchPrompt}>[DISPATCH-ONLINE]</span>
-						<div className={styles.dispatchBadge}>
-							<span className={styles.statusDot} aria-hidden="true" />
-							<span>ICA, PERÚ · REMOTO</span>
-						</div>
+						<span className={styles.sectionTag}>Contacto directo</span>
+						<span>ICA, PERÚ · REMOTO</span>
 					</div>
 
 					<div className={styles.dispatchBody}>
@@ -267,29 +257,24 @@ export default function Perfil() {
 
 						<div className={styles.dispatchLines}>
 							<div className={styles.dispatchLine}>
-								<span className={styles.lineSymbol} aria-hidden="true">&gt;</span>
 								<span className={styles.lineLabel}>Email directo:</span>
 								<a href="mailto:gcanales58@gmail.com" className={styles.lineLink}>
 									gcanales58@gmail.com
 								</a>
 							</div>
 							<div className={styles.dispatchLine}>
-								<span className={styles.lineSymbol} aria-hidden="true">&gt;</span>
 								<span className={styles.lineLabel}>Disponibilidad:</span>
 								<span className={styles.lineValue}>Inmediata para nuevos proyectos</span>
 							</div>
 							<div className={styles.dispatchLine}>
-								<span className={styles.lineSymbol} aria-hidden="true">&gt;</span>
 								<span className={styles.lineLabel}>Tiempo de respuesta:</span>
 								<span className={styles.lineValue}>Menos de 24 horas</span>
 							</div>
 						</div>
 
-						<div className={styles.dispatchFooter}>
-							<Link href="/contacto" className={styles.btnPrimary}>
-								Ir al Formulario de Contacto &rarr;
-							</Link>
-						</div>
+						<Link href="/contacto" className={styles.btnPrimary}>
+							Ir al Formulario de Contacto &rarr;
+						</Link>
 					</div>
 				</div>
 			</section>
