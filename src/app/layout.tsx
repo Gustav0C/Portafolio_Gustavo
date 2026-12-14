@@ -189,12 +189,7 @@ export default function RootLayout({
 					<nav className={styles.navbar} aria-label="Navegación principal">
 						<div className={styles.navbarInner}>
 							<Link href="/" className={styles.brand} aria-label="Gustavo Canales - Inicio">
-								<span className={styles.brandPrompt} aria-hidden="true">
-									~
-								</span>
-								<span className={styles.brandSlash} aria-hidden="true">
-									/
-								</span>
+								<span className={styles.brandMark} aria-hidden="true">✳</span>
 								<span className={styles.brandName}>gscp</span>
 							</Link>
 							<div className={styles.navRight}>
@@ -218,42 +213,41 @@ export default function RootLayout({
 							<div className={styles.footerGrid}>
 								{/* Col 1: Identity */}
 								<div className={styles.footerBrandCol}>
-									<Link href="/" className={styles.footerBrand} aria-label="Gustavo Canales - Home">
-										<span className={styles.brandPrompt} aria-hidden="true">~</span>
-										<span className={styles.brandSlash} aria-hidden="true">/</span>
-										<span className={styles.brandName}>gscp</span>
+									<Link href="/" className={styles.footerBrand} aria-label="Gustavo Canales - Inicio">
+										<span className={styles.brandMark} aria-hidden="true">✳</span>
+										Gustavo Canales
 									</Link>
 									<p className={styles.footerRole}>
-										Gustavo Canales · Full Stack Engineer &amp; AI Integrator
+										Desarrollo full stack e integración de IA
 									</p>
 									<div className={styles.footerStatus}>
 										<span className={styles.statusDot} aria-hidden="true" />
-										<span>ONLINE · ICA, PE (GMT-5)</span>
+										<span>Disponible para proyectos · Ica, Perú</span>
 									</div>
 								</div>
 
 								{/* Col 2: Navigation */}
 								<nav className={styles.footerNavCol} aria-label="Navegación pie de página">
-									<span className={styles.footerColHeading}>{"// NAVEGACIÓN"}</span>
+									<span className={styles.footerColHeading}>Navegación</span>
 									<ul className={styles.footerColList}>
 										<li>
 											<Link href="/" className={styles.footerNavLink}>
-												<span className={styles.footerLinkPrefix}>{"01 //"}</span> Inicio
+												Inicio
 											</Link>
 										</li>
 										<li>
 											<Link href="/proyectos" className={styles.footerNavLink}>
-												<span className={styles.footerLinkPrefix}>{"02 //"}</span> Proyectos
+												Proyectos
 											</Link>
 										</li>
 										<li>
 											<Link href="/perfil" className={styles.footerNavLink}>
-												<span className={styles.footerLinkPrefix}>{"03 //"}</span> Perfil
+												Perfil
 											</Link>
 										</li>
 										<li>
 											<Link href="/contacto" className={styles.footerNavLink}>
-												<span className={styles.footerLinkPrefix}>{"04 //"}</span> Contacto
+												Contacto
 											</Link>
 										</li>
 									</ul>
@@ -261,7 +255,7 @@ export default function RootLayout({
 
 								{/* Col 3: Channels */}
 								<div className={styles.footerNavCol}>
-									<span className={styles.footerColHeading}>{"// CANALES"}</span>
+									<span className={styles.footerColHeading}>Canales</span>
 									<ul className={styles.footerColList}>
 										<li>
 											<a
@@ -270,7 +264,7 @@ export default function RootLayout({
 												rel="noopener noreferrer"
 												className={styles.footerNavLink}
 											>
-												<span className={styles.footerLinkPrefix}>↗</span> GitHub
+												GitHub <span className={styles.footerLinkPrefix} aria-hidden="true">↗</span>
 											</a>
 										</li>
 										<li>
@@ -280,7 +274,7 @@ export default function RootLayout({
 												rel="noopener noreferrer"
 												className={styles.footerNavLink}
 											>
-												<span className={styles.footerLinkPrefix}>↗</span> LinkedIn
+												LinkedIn <span className={styles.footerLinkPrefix} aria-hidden="true">↗</span>
 											</a>
 										</li>
 										<li>
@@ -288,7 +282,7 @@ export default function RootLayout({
 												href="mailto:gcanales58@gmail.com"
 												className={styles.footerNavLink}
 											>
-												<span className={styles.footerLinkPrefix}>@</span> Email
+												Email <span className={styles.footerLinkPrefix} aria-hidden="true">↗</span>
 											</a>
 										</li>
 									</ul>
@@ -297,11 +291,8 @@ export default function RootLayout({
 
 							<div className={styles.footerBottom}>
 								<p className={styles.copyright}>
-									© {new Date().getFullYear()} Gustavo Canales · Terminal Monospace Aesthetic
+									© {new Date().getFullYear()} Gustavo Canales
 								</p>
-								<div className={styles.footerSysStatus} aria-hidden="true">
-									<span>SYS_STATUS: OPTIMAL</span>
-								</div>
 							</div>
 						</div>
 					</footer>

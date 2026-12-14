@@ -41,7 +41,7 @@ const services = [
 
 export default function Home() {
 	return (
-		<div className={styles.paper} data-home-editorial>
+		<div className={styles.paper}>
 			<div className={styles.masthead} aria-hidden="true">
 				<span>Portafolio independiente</span>
 				<span>Ica, Perú</span>
