@@ -28,6 +28,12 @@ The theme switch changes the header, mobile drawer and footer between paper and 
 
 Use real screenshots in `public/projects/` for the project imagery. Inicio and Perfil share a separate, optimized transparent WebP; `public/perfil.webp` remains the original.
 
+## English and Spanish
+
+The ES / EN control sits alongside the theme switch on desktop and mobile. It links to the equivalent page, not the home page. The URL determines the language: Spanish retains the original paths and English starts at `/en`. Both root layouts render `SiteLayout` with the matching HTML language. Use `src/lib/i18n.ts` for route pairs and search alternates.
+
+Keep original product screenshots and the admin workflow in Spanish. Add English descriptions for new catalog records by stable ID in `src/features/projects/locale.ts`; records without a translation use their original description. Public copy, image descriptions, gallery steps and contact feedback follow the page language. The résumé and external demos remain the original resources.
+
 ## Product imagery and movement
 
 Mikui pairs the app home with a smaller restaurant route map. The original feed cover is replaced visually by the updated home screenshot; new admin covers still take precedence. The rewards pass and food illustrations are decorative.
