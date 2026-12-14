@@ -1,4 +1,4 @@
-import { languages } from "@/lib/i18n";
+import { languages, routes, type Locale } from "@/lib/i18n";
 import type { Metadata } from "next";
 import Link from "next/link";
 import Gallery, { type Screen } from "./Gallery";
@@ -15,6 +15,7 @@ export function caseMetadata(name: Product, description: string): Metadata {
 }
 
 type Props = {
+	locale?: Locale;
 	name: Product;
 	summary: string;
 	stack: string;
@@ -23,24 +24,25 @@ type Props = {
 	decisions: [string, string][];
 };
 
-export default function CaseStudy({ name, summary, stack, problem, screens, decisions }: Props) {
+export default function CaseStudy({ locale = "es", name, summary, stack, problem, screens, decisions }: Props) {
+	const en = locale === "en";
 	const mobile = name === "Mikui";
 	const next = mobile ? "Qilqa" : "Mikui";
 	return (
 		<article className={`${styles.study} ${mobile ? styles.mikui : styles.qilqa}`}>
 			<header className={styles.row}>
-				<Link href="/proyectos">← Volver a proyectos</Link>
-				<span>Caso {mobile ? "01 / App móvil" : "02 / SaaS web"}</span>
+				<Link href={routes.projects[locale]}>← {en ? "Back to projects" : "Volver a proyectos"}</Link>
+				<span>{en ? "Case study" : "Caso"} {mobile ? (en ? "01 / Mobile app" : "01 / App móvil") : (en ? "02 / Web SaaS" : "02 / SaaS web")}</span>
 			</header>
 			<div className={styles.title}>
 				<h1>{name}</h1>
 				<p>{summary}</p>
 			</div>
 			<section className={styles.story}>
-				<Gallery name={name} problem={problem} screens={screens} />
+				<Gallery locale={locale} name={name} problem={problem} screens={screens} />
 			</section>
 			<section className={styles.engineering}>
-				<h2>Decisiones técnicas</h2>
+				<h2>{en ? "Engineering decisions" : "Decisiones técnicas"}</h2>
 				<p className={styles.stack}>{stack}</p>
 				<div className={styles.decisions}>
 					{decisions.map(([heading, body]) => (
@@ -49,8 +51,8 @@ export default function CaseStudy({ name, summary, stack, problem, screens, deci
 				</div>
 			</section>
 			<footer className={styles.row}>
-				<span>Siguiente caso</span>
-				<Link href={`/proyectos/${next.toLowerCase()}`}>{next} →</Link>
+				<span>{en ? "Next case study" : "Siguiente caso"}</span>
+				<Link href={routes[mobile ? "qilqa" : "mikui"][locale]}>{next} →</Link>
 			</footer>
 		</article>
 	);

@@ -1,5 +1,6 @@
 "use client";
 
+import type { Locale } from "@/lib/i18n";
 import Image from "next/image";
 import { useState } from "react";
 import styles from "./case.module.css";
@@ -16,13 +17,14 @@ export type Screen = {
 
 const number = (value: number) => String(value).padStart(2, "0");
 
-type Props = { name: string; problem: string; screens: Screen[] };
+type Props = { locale: Locale; name: string; problem: string; screens: Screen[] };
 
-export default function Gallery({ name, problem, screens }: Props) {
+export default function Gallery({ locale, name, problem, screens }: Props) {
+	const en = locale === "en";
 	const [selection, select] = useState<number | null>(null);
 	const index = selection ?? 0;
 	const activeStep = selection === null ? 0 : selection + 1;
-	const steps = [{ label: "El desafío", explanation: problem }, ...screens];
+	const steps = [{ label: en ? "The challenge" : "El desafío", explanation: problem }, ...screens];
 	const screen = screens[index];
 	const src = `/projects/${name}/${screen.file}`;
 	const phone = screen.height > screen.width;
@@ -37,9 +39,9 @@ export default function Gallery({ name, problem, screens }: Props) {
 						</div>
 					))}
 				</div>
-				{name === "Qilqa" && <a href="https://qilqa.vercel.app" target="_blank" rel="noreferrer">Abrir demo de Qilqa ↗</a>}
+				{name === "Qilqa" && <a href="https://qilqa.vercel.app" target="_blank" rel="noreferrer">{en ? "Open Qilqa demo" : "Abrir demo de Qilqa"} ↗</a>}
 			</div>
-			<div className={styles.controls} role="group" aria-label={`Pantallas de ${name}`}>
+			<div className={styles.controls} role="group" aria-label={en ? `${name} screens` : `Pantallas de ${name}`}>
 				{screens.map(({ label }, i) => (
 					<button key={label} type="button" aria-pressed={index === i} onClick={() => select(i)}>
 						<span aria-hidden="true">{number(i + 1)}</span>{label}
@@ -47,7 +49,7 @@ export default function Gallery({ name, problem, screens }: Props) {
 				))}
 			</div>
 			<figure className={styles.gallery}>
-				<a href={src} target="_blank" rel="noreferrer" className={styles.stage} aria-label={`Ampliar: ${screen.alt} (nueva pestaña)`}>
+				<a href={src} target="_blank" rel="noreferrer" className={styles.stage} aria-label={en ? `Enlarge: ${screen.alt} (new tab)` : `Ampliar: ${screen.alt} (nueva pestaña)`}>
 					<span key={src} className={phone ? styles.phone : styles.browser}>
 						<Image src={src} alt={screen.alt} width={screen.width} height={screen.height}
 							sizes={phone ? "300px" : "(max-width: 1100px) 95vw, 1040px"} />
