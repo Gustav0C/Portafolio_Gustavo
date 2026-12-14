@@ -438,7 +438,7 @@ export default function Proyectos() {
 											alt={`${project.title} - Captura de terminal o sistema`}
 											className={styles.terminalProjectImage}
 											fill
-											sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+											sizes="(max-width: 740px) min(90vw, 32rem), (max-width: 1200px) 45vw, 32rem"
 											onError={(e) => {
 												const target = e.currentTarget as HTMLImageElement;
 												target.src = `https://opengraph.github.com/api/og-image?title=${encodeURIComponent(
@@ -489,7 +489,7 @@ export default function Proyectos() {
 												alt={`${project.title} - Captura de pantalla`}
 												className={styles.laptopProjectImage}
 												fill
-												sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+												sizes="(max-width: 740px) min(90vw, 32rem), (max-width: 1200px) 45vw, 32rem"
 												onError={(e) => {
 													const target = e.currentTarget as HTMLImageElement;
 													target.src = `https://opengraph.github.com/api/og-image?title=${encodeURIComponent(
@@ -672,21 +672,24 @@ export default function Proyectos() {
 			<div className={styles.filterBar}>
 				<button
 					type="button"
-					className={`${styles.filterTab} ${filterTab === "all" ? styles.filterTabActive : ""}`}
+					className={styles.filterTab}
+					aria-pressed={filterTab === "all"}
 					onClick={() => setFilterTab("all")}
 				>
 					Todos ({projects.length})
 				</button>
 				<button
 					type="button"
-					className={`${styles.filterTab} ${filterTab === "commercial" ? styles.filterTabActive : ""}`}
+					className={styles.filterTab}
+					aria-pressed={filterTab === "commercial"}
 					onClick={() => setFilterTab("commercial")}
 				>
 					Aplicaciones Principales ({commercialProjects.length})
 				</button>
 				<button
 					type="button"
-					className={`${styles.filterTab} ${filterTab === "opensource" ? styles.filterTabActive : ""}`}
+					className={styles.filterTab}
+					aria-pressed={filterTab === "opensource"}
 					onClick={() => setFilterTab("opensource")}
 				>
 					Open Source ({openSourceProjects.length})
