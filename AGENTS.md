@@ -70,12 +70,10 @@ Security headers (CSP, X-Frame-Options, etc.) are set via `async headers()` in `
 `Ctrl + Alt + 9` reveals the admin token prompt on `/proyectos`. Token is stored in `localStorage`. Server checks `PROJECTS_ADMIN_TOKEN` env var. Writes are **disabled in production** (`NODE_ENV === "production"` returns 403).
 
 ### Design system reference
-See `DESIGN.md` for full design tokens. Berkeley Mono is the sole typeface (via Fontshare), not Geist as the README states. No shadows, no gradients — flat terminal aesthetic.
+See `DESIGN.md` for the editorial design tokens consumed by route styles. Use serif display, Geist for body copy, and Berkeley Mono for navigation and metadata. The theme switch adjusts the shared chrome, while the page canvas stays cream.
 
-### SEO files — two layers exist
-Dynamic: `src/app/sitemap.ts` + `src/app/robots.ts` (Next.js metadata route conventions).
-Static legacy: `public/sitemap.xml` + `public/robots.txt`.
-Both exist and serve different paths. The dynamic `robots.ts` references `/sitemap.xml` which resolves to the **static** `public/sitemap.xml`, not the dynamic `sitemap.ts`.
+### Bilingual public routes and SEO
+`src/app/(es)/` preserves the original Spanish paths; `src/app/en/` exposes English routes. Both layouts use `src/app/SiteLayout.tsx`. Use `src/lib/i18n.ts` for equivalent paths, hreflang and public links. `src/app/sitemap.ts` owns `/sitemap.xml`; do not add a duplicate under `public/` (Next returns HTTP 500 in development). The legacy robots file and metadata route are separate from the locale switch.
 
 ## Testing
 

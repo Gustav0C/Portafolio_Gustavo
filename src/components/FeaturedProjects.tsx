@@ -2,339 +2,122 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
+import { projectDescription } from "@/features/projects/locale";
+import CaseLink from "./CaseLink";
 import Image from "next/image";
 import type { Project } from "@/features/projects/types";
 import { fetchProjects } from "@/features/projects/api";
+import MikuiShowcase, { MIKUI_ID } from "./MikuiShowcase";
+import QilqaShowcase, { QILQA_ID } from "./QilqaShowcase";
 import styles from "./FeaturedProjects.module.css";
 
-export default function FeaturedProjects() {
-	const [projects, setProjects] = useState<Project[]>([]);
-	const [fetchDone, setFetchDone] = useState(false);
-	const [mounted, setMounted] = useState(false);
+function projectFormat(project: Project) {
+	if (project.projectType) return project.projectType;
+	if (project.technologies.some((tech) => /react native|flutter|android|ios|swift|kotlin|mobile|expo/i.test(tech))) {
+		return "mobile";
+	}
+	if (project.technologies.some((tech) => /api|fastapi|backend|system|mcp|grpc|cli|terminal/i.test(tech))) {
+		return "system";
+	}
+	return "web";
+}
+
+const englishFormats = { mobile: "Mobile app", system: "System / API", web: "Web app" };
+const formatLabels = { mobile: "Aplicación móvil", system: "Sistema / API", web: "Aplicación web" };
+
+export default function FeaturedProjects({ locale = "es" }: { locale?: "es" | "en" }) {
+	const en = locale === "en";
+	const [projects, setProjects] = useState<Project[] | null>(null);
 
 	useEffect(() => {
-		// eslint-disable-next-line react-hooks/set-state-in-effect
-		setMounted(true);
 		fetchProjects()
-			.then((data) => {
-				setProjects(data.projects);
-				setFetchDone(true);
-			})
-			.catch(() => {
-				setFetchDone(true);
-			});
+			.then((data) => setProjects(data.projects))
+			.catch(() => setProjects([]));
 	}, []);
 
-	// Show only main applications on the landing page (commercial / mobile / private)
-	const hasExplicitMainProjects = projects.some(
+	const hasExplicitMainProjects = projects?.some(
 		(p) => p.isPrivate || p.category === "commercial" || !p.githubUrl,
 	);
-
-	const displayedProjects = hasExplicitMainProjects
-		? projects.filter(
-				(p) => p.isPrivate || p.category === "commercial" || !p.githubUrl,
-		  )
-		: projects.filter((p) => p.category !== "opensource");
+	const displayedProjects = projects?.filter((p) =>
+		hasExplicitMainProjects
+			? p.isPrivate || p.category === "commercial" || !p.githubUrl
+			: p.category !== "opensource",
+	);
 
 	return (
-		<section
-			className={styles.section}
-			aria-labelledby="featured-projects-heading"
-		>
-			<div className={styles.header}>
-				<div className={styles.sectionTag}>
-					{"// 03. PROYECTOS DESTACADOS"}
-				</div>
+		<section className={styles.section} aria-labelledby="featured-projects-heading">
+			<header className={styles.header}>
+				<p className={styles.kicker}>{en ? "01 / Featured projects" : "01 / Proyectos destacados"}</p>
 				<h2 id="featured-projects-heading" className={styles.sectionTitle}>
-					Software en Producción &amp; Casos de Estudio
+					{en ? "Production software" : "Software en producción"} <em>{en ? "& case studies" : "& casos de estudio"}</em>
 				</h2>
-				<p className={styles.sectionSubtitle}>
-					Aplicaciones principales y sistemas desarrollados con foco en arquitectura sólida, velocidad y código limpio.
-				</p>
-			</div>
+			</header>
 
-			{!mounted || !fetchDone ? (
-				<div
-					className={styles.loadingSkeleton}
-					aria-label="Cargando proyectos..."
-				>
-					<div className={styles.skeletonCard} />
-					<div className={styles.skeletonCard} />
-				</div>
-			) : displayedProjects.length > 0 ? (
-				<div className={styles.grid}>
-					{displayedProjects.map((project, i) => {
-						const getDeviceType = (): "mobile" | "system" | "web" => {
-							if (project.projectType === "mobile") return "mobile";
-							if (project.projectType === "system") return "system";
-							if (project.projectType === "web") return "web";
-
-							if (
-								project.technologies.some((t) =>
-									/react native|flutter|android|ios|swift|kotlin|mobile|expo/i.test(t),
-								)
-							) {
-								return "mobile";
-							}
-
-							if (
-								project.technologies.some((t) =>
-									/api|fastapi|backend|system|mcp|grpc|cli|terminal/i.test(t),
-								)
-							) {
-								return "system";
-							}
-
-							return "web";
-						};
-
-						const deviceType = getDeviceType();
+			{!displayedProjects ? (
+				<p className={styles.state} role="status">{en ? "Loading projects…" : "Cargando proyectos…"}</p>
+			) : displayedProjects.length === 0 ? (
+				<p className={styles.state}>{en ? "No featured projects yet." : "No hay proyectos destacados aún."}</p>
+			) : (
+				<>
+					{displayedProjects.map((project, index) => {
+						const format = projectFormat(project);
+						const hasPublicRepo = project.githubUrl && !project.isPrivate;
 
 						return (
-							<article key={project.id} className={styles.card}>
-								{/* Screenshot: Phone (Mobile), Terminal (System/API), Laptop (Web) */}
-								{project.image && (
-									deviceType === "mobile" ? (
-										<a
-											href={
-												project.demoUrl ||
-												(!project.isPrivate && project.githubUrl
-													? project.githubUrl
-													: "#")
-											}
-											target={
-												project.demoUrl ||
-												(!project.isPrivate && project.githubUrl)
-													? "_blank"
-													: "_self"
-											}
-											rel="noopener noreferrer"
-											className={styles.mobileCardImageWrapper}
-											aria-label={`Ver proyecto ${project.title}`}
-											tabIndex={-1}
-										>
-											<div className={styles.mobileDeviceBar} aria-hidden="true">
-												<span className={styles.mobileDeviceBadge}>📱 APP MÓVIL</span>
-												<span className={styles.mobileDeviceStatus}>NATIVE PREVIEW</span>
-											</div>
-											<div className={styles.mobileFrameContainer}>
-												<div className={styles.phoneMockup}>
-													<div className={styles.phoneSpeaker} aria-hidden="true">
-														<span className={styles.phoneCamera} />
-													</div>
-													<div className={styles.phoneScreen}>
-														<Image
-															src={project.image}
-															alt={`Captura del proyecto ${project.title}`}
-															fill
-															sizes="220px"
-															className={styles.mobileProjectImage}
-															onError={(e) => {
-																const target = e.currentTarget as HTMLImageElement;
-																target.src = `https://opengraph.github.com/api/og-image?title=${encodeURIComponent(
-																	project.title,
-																)}&theme=dark`;
-															}}
-														/>
-													</div>
-												</div>
-											</div>
-										</a>
-									) : deviceType === "system" ? (
-										<a
-											href={
-												project.demoUrl ||
-												(!project.isPrivate && project.githubUrl
-													? project.githubUrl
-													: "#")
-											}
-											target={
-												project.demoUrl ||
-												(!project.isPrivate && project.githubUrl)
-													? "_blank"
-													: "_self"
-											}
-											rel="noopener noreferrer"
-											className={styles.terminalCardImageWrapper}
-											aria-label={`Ver proyecto ${project.title}`}
-											tabIndex={-1}
-										>
-											<div className={styles.terminalDeviceBar} aria-hidden="true">
-												<span className={styles.terminalDeviceBadge}>⚡ SISTEMA / API</span>
-												<span className={styles.terminalDeviceStatus}>
-													{project.demoUrl
-														? project.demoUrl.replace(/^https?:\/\//, "")
-														: `github.com/Gustav0C/${project.title}`}
-												</span>
-											</div>
-											<div className={styles.terminalFrameContainer}>
-												<div className={styles.terminalMockup}>
-													<div className={styles.terminalWindowBar} aria-hidden="true">
-														<div className={styles.chromeDots}>
-															<span className={styles.dot} />
-															<span className={styles.dot} />
-															<span className={styles.dot} />
-														</div>
-														<span className={styles.terminalWindowTitle}>
-															{`api@gscp-sys: ~/${project.title.toLowerCase()}`}
-														</span>
-														<span className={styles.terminalWindowBadge}>CLI / API</span>
-													</div>
-													<div className={styles.terminalDisplay}>
-														<Image
-															src={project.image}
-															alt={`Captura del proyecto ${project.title}`}
-															fill
-															sizes="(max-width: 768px) 100vw, 50vw"
-															className={styles.terminalProjectImage}
-															onError={(e) => {
-																const target = e.currentTarget as HTMLImageElement;
-																target.src = `https://opengraph.github.com/api/og-image?title=${encodeURIComponent(
-																	project.title,
-																)}&theme=dark`;
-															}}
-														/>
-													</div>
-												</div>
-											</div>
-										</a>
-									) : (
-										<a
-											href={
-												project.demoUrl ||
-												(!project.isPrivate && project.githubUrl
-													? project.githubUrl
-													: "#")
-											}
-											target={
-												project.demoUrl ||
-												(!project.isPrivate && project.githubUrl)
-													? "_blank"
-													: "_self"
-											}
-											rel="noopener noreferrer"
-											className={styles.laptopCardImageWrapper}
-											aria-label={`Ver proyecto ${project.title}`}
-											tabIndex={-1}
-										>
-											<div className={styles.laptopDeviceBar} aria-hidden="true">
-												<span className={styles.laptopDeviceBadge}>💻 WEB APP</span>
-												<span className={styles.laptopDeviceStatus}>
-													{project.demoUrl
-														? project.demoUrl.replace(/^https?:\/\//, "")
-														: `github.com/Gustav0C/${project.title}`}
-												</span>
-											</div>
-											<div className={styles.laptopFrameContainer}>
-												<div className={styles.laptopMockup}>
-													<div className={styles.laptopScreen}>
-														<div className={styles.laptopCamera} aria-hidden="true" />
-														<div className={styles.laptopBrowserBar} aria-hidden="true">
-															<div className={styles.chromeDots}>
-																<span className={styles.dot} />
-																<span className={styles.dot} />
-																<span className={styles.dot} />
-															</div>
-															<span className={styles.laptopUrlBar}>
-																{project.demoUrl
-																	? project.demoUrl.replace(/^https?:\/\//, "")
-																	: "https://localhost:3000"}
-															</span>
-														</div>
-														<div className={styles.laptopDisplay}>
-															<Image
-																src={project.image}
-																alt={`Captura del proyecto ${project.title}`}
-																fill
-																sizes="(max-width: 768px) 100vw, 50vw"
-																className={styles.laptopProjectImage}
-																onError={(e) => {
-																	const target = e.currentTarget as HTMLImageElement;
-																	target.src = `https://opengraph.github.com/api/og-image?title=${encodeURIComponent(
-																		project.title,
-																	)}&theme=dark`;
-																}}
-															/>
-														</div>
-													</div>
-													<div className={styles.laptopBase} aria-hidden="true">
-														<div className={styles.laptopNotch} />
-													</div>
-												</div>
-											</div>
-										</a>
-									)
-								)}
-
-								<div className={styles.cardBody}>
-								<div className={styles.cardHeader}>
-									<span className={styles.cardId}>
-										[PRJ-{String(i + 1).padStart(2, "0")}]
-									</span>
-									{!project.isPrivate && project.stars > 0 && (
-										<span className={styles.stars}>
-											★ {project.stars}
-										</span>
+							<article key={project.id} className={`${styles.project} ${project.image ? styles.illustrated : ""}`}>
+								<div className={styles.story}>
+									<p className={styles.kicker}>
+										{String(index + 1).padStart(2, "0")} / {en ? englishFormats[format] : formatLabels[format]}
+									</p>
+									<h3 className={styles.projectTitle}>{project.title}</h3>
+									<p className={styles.description}>{projectDescription(project, locale)}</p>
+									{project.technologies.length > 0 && (
+										<ul className={styles.technologies} aria-label={en ? "Technologies" : "Tecnologías"}>
+											{project.technologies.map((tech) => <li key={tech}>{tech}</li>)}
+										</ul>
 									)}
+									<div className={styles.links}>
+										<CaseLink locale={locale} id={project.id} />
+										{project.demoUrl && <a href={project.demoUrl} target="_blank" rel="noreferrer">Demo &rarr;</a>}
+										{hasPublicRepo && <a href={project.githubUrl} target="_blank" rel="noreferrer">Repo</a>}
+										{!project.isPrivate && project.stars > 0 && <span className={styles.kicker}>★ {project.stars}</span>}
+										{project.isPrivate && !project.demoUrl && <span className={styles.kicker}>{en ? "Private project" : "Proyecto privado"}</span>}
+									</div>
 								</div>
 
-								<h3 className={styles.cardTitle}>{project.title}</h3>
-								<p className={styles.cardDesc}>{project.description}</p>
-
-								{project.technologies.length > 0 && (
-									<div className={styles.techList}>
-										{project.technologies.map((tech) => (
-											<span key={tech} className={styles.techTag}>
-												<span className={styles.techPrompt} aria-hidden="true">
-													&gt;
-												</span>
-												<span>{tech}</span>
-											</span>
-										))}
+								{project.image && project.id === MIKUI_ID ? (
+									<MikuiShowcase locale={locale}
+										className={styles.showcase}
+										src={project.image}
+										title={project.title}
+										alt={en ? `${project.title} screenshot` : `Captura del proyecto ${project.title}`}
+									/>
+								) : project.image && project.id === QILQA_ID ? (
+									<QilqaShowcase locale={locale}
+										className={styles.showcase}
+										title={project.title}
+										view="dashboard"
+										alt={en ? `${project.title} screenshot` : `Captura del proyecto ${project.title}`}
+									/>
+								) : project.image && (
+									<div className={`${styles.plate} ${format === "mobile" ? styles.mobilePlate : ""}`}>
+										<div className={styles.capture}>
+											<Image
+												src={project.image}
+												alt={en ? `${project.title} screenshot` : `Captura del proyecto ${project.title}`}
+												fill
+												sizes={format === "mobile" ? "224px" : "(max-width: 700px) calc(100vw - 2.5rem), (max-width: 1200px) 50vw, 572px"}
+											/>
+										</div>
 									</div>
 								)}
-
-								<div className={styles.cardFooter}>
-									<div className={styles.cardLinks}>
-										{project.githubUrl && !project.isPrivate && (
-											<a
-												href={project.githubUrl}
-												target="_blank"
-												rel="noopener noreferrer"
-												className={styles.cardLink}
-											>
-												Repo
-											</a>
-										)}
-										{project.demoUrl && (
-											<a
-												href={project.demoUrl}
-												target="_blank"
-												rel="noopener noreferrer"
-												className={styles.cardDemoLink}
-											>
-												Demo &rarr;
-											</a>
-										)}
-									</div>
-								</div>
-							</div>
-						</article>
-					);
-				})}
-				</div>
-			) : (
-				<div className={styles.emptyState}>
-					<p className={styles.empty}>No hay proyectos destacados aún.</p>
-				</div>
-			)}
-
-			{fetchDone && displayedProjects.length > 0 && (
-				<div className={styles.sectionFooter}>
-					<Link href="/proyectos" className={styles.sectionCta}>
-						Ver más proyectos &rarr;
-					</Link>
-				</div>
+							</article>
+						);
+					})}
+					<div className={styles.links}>
+						<Link href={locale === "en" ? "/en/projects" : "/proyectos"}>{locale === "en" ? "More projects" : "Ver más proyectos"} &rarr;</Link>
+					</div>
+				</>
 			)}
 		</section>
 	);

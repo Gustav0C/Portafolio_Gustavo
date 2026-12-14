@@ -1,0 +1,274 @@
+.contacto {
+	padding-top: clamp(1.25rem, 3vw, 2.25rem);
+	background: var(--paper);
+	color: var(--ink);
+	font-family: var(--font-sans, 'Segoe UI', sans-serif);
+}
+
+.contacto :focus-visible {
+	outline: 2px solid var(--azure);
+	outline-offset: 4px;
+}
+
+.masthead,
+.label,
+.charCount {
+	font: 500 0.75rem/1.5 var(--font-mono);
+}
+
+.masthead,
+.label {
+	letter-spacing: 0.075em;
+	text-transform: uppercase;
+}
+
+.masthead {
+	display: flex;
+	justify-content: space-between;
+	flex-wrap: wrap;
+	gap: 0.375rem 1rem;
+	padding-bottom: 0.9rem;
+	border-bottom: 1px solid var(--rule);
+	color: var(--muted-ink);
+}
+
+.masthead span:first-child {
+	color: var(--azure);
+}
+
+.title,
+.sectionTitle {
+	font-family: var(--serif);
+	font-weight: 400;
+	letter-spacing: -0.045em;
+}
+
+.title {
+	margin-block: clamp(1.5rem, 4vw, 3rem) 0.75rem;
+	font-size: clamp(3rem, 10vw, 7rem);
+	line-height: 0.95;
+}
+
+.sectionTitle {
+	font-size: clamp(1.9rem, 4vw, 3rem);
+	line-height: 1.05;
+}
+
+.subtitle {
+	max-width: 44ch;
+	margin: 0;
+	color: var(--muted-ink);
+	font-size: clamp(1rem, 2vw, 1.18rem);
+	line-height: 1.6;
+}
+
+.grid {
+	display: grid;
+	grid-template-columns: minmax(0, 0.75fr) minmax(0, 1.4fr);
+	align-items: start;
+	gap: clamp(1.5rem, 5vw, 4rem);
+}
+
+.grid,
+.success {
+	margin-top: clamp(1.75rem, 5vw, 3rem);
+}
+
+.info {
+	padding-top: 1rem;
+	border-top: 1px solid var(--rule);
+}
+
+.channels {
+	margin-top: 0.75rem;
+}
+
+.channel,
+.profiles {
+	padding-block: 0.65rem;
+	border-bottom: 1px solid var(--rule);
+}
+
+.channel dd {
+	margin-top: 0.15rem;
+	overflow-wrap: anywhere;
+}
+
+.label,
+.charCount {
+	color: var(--muted-ink);
+}
+
+.channelLink,
+.profileList a,
+.btnSecondary {
+	color: var(--ink);
+	text-underline-offset: 0.24em;
+}
+
+.channelLink:hover,
+.profileList a:hover,
+.btnSecondary:hover {
+	color: var(--azure);
+}
+
+.profiles p {
+	margin: 0;
+}
+
+.profileList {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0 1.25rem;
+	list-style: none;
+}
+
+.profileList a,
+.btnSecondary {
+	display: inline-flex;
+	align-items: center;
+	min-height: 44px;
+	gap: 0.3rem;
+}
+
+.form,
+.success {
+	padding: clamp(1rem, 4vw, 2.25rem);
+	border: 1px solid var(--rule);
+	border-top: 3px solid var(--azure-art);
+	background: var(--paper-raised);
+}
+
+.form {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr);
+	gap: 1.15rem;
+}
+
+.formGroup {
+	display: grid;
+	gap: 0.4rem;
+}
+
+.labelRow,
+.successFooter {
+	display: flex;
+	align-items: baseline;
+	flex-wrap: wrap;
+	gap: 0.25rem 1rem;
+}
+
+.labelRow {
+	justify-content: space-between;
+}
+
+.input,
+.textarea {
+	min-width: 0;
+	width: 100%;
+	min-height: 44px;
+	padding: 0.6rem 0.75rem;
+	border: 1px solid var(--rule-strong);
+	border-radius: 0;
+	background: var(--paper);
+	color: var(--ink);
+	font: inherit;
+}
+
+.input::placeholder,
+.textarea::placeholder {
+	color: var(--muted-ink);
+	opacity: 1;
+}
+
+.textarea {
+	min-height: 8rem;
+	resize: vertical;
+}
+
+.form [aria-invalid='true'] {
+	border-color: var(--color-danger-active);
+}
+
+.error,
+.serverError {
+	margin: 0;
+	color: var(--color-danger-active);
+	font-size: 0.9rem;
+	overflow-wrap: anywhere;
+}
+
+.serverError {
+	padding: 0.65rem 0.75rem;
+	border-inline-start: 2px solid currentColor;
+	background: var(--paper-deep);
+}
+
+.submitRow,
+.successFooter {
+	padding-top: 1rem;
+	border-top: 1px solid var(--rule);
+}
+
+.btn {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	min-width: min(100%, 10.5rem);
+	max-width: 100%;
+	min-height: 44px;
+	padding: 0.5rem 1rem;
+	border: 1px solid transparent;
+	border-radius: 2rem;
+	background: var(--ink);
+	color: var(--paper);
+	font: inherit;
+	font-weight: 600;
+	cursor: pointer;
+}
+
+.btn:enabled:hover {
+	background: var(--azure);
+}
+
+.btn:disabled {
+	border-color: var(--rule-strong);
+	background: var(--paper-deep);
+	color: var(--muted-ink);
+	cursor: wait;
+}
+
+.success {
+	max-width: 44rem;
+}
+
+.successText {
+	margin-block: 0.75rem 1.25rem;
+	color: var(--muted-ink);
+}
+
+.srOnly {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	padding: 0;
+	margin: -1px;
+	overflow: hidden;
+	clip: rect(0, 0, 0, 0);
+	white-space: nowrap;
+	border: 0;
+}
+
+.honeypot {
+	position: absolute;
+	left: -9999px;
+	opacity: 0;
+	height: 0;
+	overflow: hidden;
+}
+
+@media (max-width: 700px) {
+	.grid {
+		grid-template-columns: minmax(0, 1fr);
+	}
+}

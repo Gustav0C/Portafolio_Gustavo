@@ -100,7 +100,7 @@ describe("FeaturedProjects", () => {
 		render(<FeaturedProjects />);
 
 		expect(
-			screen.getByText("// 03. PROYECTOS DESTACADOS"),
+			screen.getByText("01 / Proyectos destacados"),
 		).toBeInTheDocument();
 		expect(
 			screen.getByRole("heading", {
@@ -108,6 +108,43 @@ describe("FeaturedProjects", () => {
 				name: /Software en Producción & Casos de Estudio/i,
 			}),
 		).toBeInTheDocument();
+		await screen.findByRole("heading", { name: "Test Project One" });
+	});
+
+	it("features the current Mikui screenshot in its own product composition", async () => {
+		const mikui = { ...mockProjects[0], id: "1793469351560", title: "Mikui", image: "/projects/mikui.png", projectType: "mobile", isPrivate: true, demoUrl: "" };
+		global.fetch = vi.fn().mockResolvedValue({
+			ok: true,
+			json: () => Promise.resolve({ projects: [mikui], canEdit: false }),
+		});
+		render(<FeaturedProjects />);
+		const figure = await screen.findByRole("figure", { name: "Mikui" });
+		const image = screen.getByRole("img", { name: "Captura del proyecto Mikui" });
+		expect(figure).toContainElement(image);
+		expect(decodeURIComponent(image.getAttribute("src") ?? "")).toContain(mikui.image);
+		expect(image.closest("a")).toBeNull();
+		const route = screen.getByRole("img", { name: "Mikui: ruta al restaurante en el mapa" });
+		expect(figure).toContainElement(route);
+		expect(screen.getByRole("link", { name: "Ver caso de estudio de Mikui" })).toHaveAttribute("href", "/proyectos/mikui");
+		expect(decodeURIComponent(route.getAttribute("src") ?? "")).toContain("005241_Mikui");
+	});
+
+	it("shows Qilqa's dashboard and mobile menu together, retaining the demo", async () => {
+		const qilqa = { ...mockProjects[0], id: "1793468998560", title: "Qilqa", isPrivate: true };
+		global.fetch = vi.fn().mockResolvedValue({
+			ok: true,
+			json: () => Promise.resolve({ projects: [qilqa], canEdit: false }),
+		});
+		render(<FeaturedProjects />);
+		const figure = await screen.findByRole("figure", { name: "Qilqa" });
+		const web = screen.getByRole("img", { name: "Captura del proyecto Qilqa" });
+		const menu = screen.getByRole("img", { name: "Qilqa: carta digital en el celular" });
+		expect(figure).toContainElement(web);
+		expect(screen.getByRole("link", { name: "Ver caso de estudio de Qilqa" })).toHaveAttribute("href", "/proyectos/qilqa");
+		expect(figure).toContainElement(menu);
+		expect(decodeURIComponent(web.getAttribute("src") ?? "")).toContain("003300");
+		expect(decodeURIComponent(menu.getAttribute("src") ?? "")).toContain("004143");
+		expect(screen.getByText("Demo →")).toHaveAttribute("href", qilqa.demoUrl);
 	});
 
 	it("renders project images with proper alt text", async () => {
@@ -159,7 +196,7 @@ describe("FeaturedProjects", () => {
 		expect(screen.getByText("★ 3")).toBeInTheDocument();
 	});
 
-	it("renders technology tags with > prompt prefix", async () => {
+	it("renders the technologies of each project", async () => {
 		global.fetch = vi.fn().mockResolvedValue({
 			ok: true,
 			json: () => Promise.resolve({ projects: mockProjects, canEdit: false }),
@@ -268,6 +305,22 @@ describe("FeaturedProjects", () => {
 		});
 
 		expect(screen.queryByText("Open Source Tool")).not.toBeInTheDocument();
+	});
+
+	it("treats a private mobile screenshot without a public destination as an illustration", async () => {
+		global.fetch = vi.fn().mockResolvedValue({
+			ok: true,
+			json: () => Promise.resolve({
+				projects: [{ ...mockProjects[0], isPrivate: true, projectType: "mobile", demoUrl: undefined }],
+				canEdit: false,
+			}),
+		});
+
+		render(<FeaturedProjects />);
+
+		const image = await screen.findByRole("img", { name: "Captura del proyecto Test Project One" });
+		expect(image.closest("a")).toBeNull();
+		expect(screen.queryByRole("link", { name: "Repo" })).not.toBeInTheDocument();
 	});
 
 	it("renders repo links pointing to GitHub", async () => {

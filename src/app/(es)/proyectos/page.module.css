@@ -1,0 +1,609 @@
+.proyectos {
+	--plate-height: clamp(15.5rem, 34vw, 22rem);
+	--frame-padding: clamp(0.7rem, 2vw, 1.4rem);
+	--index-font: 500 0.75rem/1.5 var(--font-mono);
+	color: var(--ink);
+	background: var(--paper);
+	font-family: var(--font-sans, 'Segoe UI', sans-serif);
+	padding-block: clamp(1.25rem, 3vw, 2.25rem) clamp(2rem, 6vw, 4rem);
+}
+
+.proyectos :focus-visible {
+	outline: 2px solid var(--azure);
+	outline-offset: 3px;
+}
+
+/* Index and folio headings */
+.header {
+	padding-bottom: clamp(1.75rem, 4vw, 3rem);
+}
+
+.sectionTag,
+.subTag,
+.cardMeta,
+.filterTab {
+	font: var(--index-font);
+	letter-spacing: 0.065em;
+}
+
+.sectionTag {
+	padding-bottom: 0.9rem;
+	border-bottom: 1px solid var(--rule);
+	margin-bottom: clamp(1.5rem, 5vw, 3.5rem);
+	color: var(--azure);
+}
+
+.title,
+.subTitle,
+.cardTitle,
+.formTitle {
+	color: var(--ink);
+	font-family: var(--serif);
+	font-weight: 400;
+	letter-spacing: -0.045em;
+	line-height: 1;
+	overflow-wrap: anywhere;
+}
+
+.title {
+	max-width: 14ch;
+	margin: 0 0 clamp(1rem, 2.5vw, 1.75rem);
+	font-size: clamp(3rem, 9.5vw, 7rem);
+	line-height: 0.9;
+}
+
+.subtitle {
+	max-width: 46ch;
+	margin: 0;
+	font-size: clamp(1rem, 1.8vw, 1.2rem);
+	line-height: 1.6;
+	color: var(--muted-ink);
+}
+
+.filterBar {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.25rem 1.5rem;
+	border-block: 1px solid var(--rule);
+	margin-bottom: clamp(2rem, 5vw, 4rem);
+}
+
+.filterTab {
+	min-height: 44px;
+	max-width: 100%;
+	padding: 0.65rem 0.15rem;
+	border: 0;
+	border-bottom: 2px solid transparent;
+	background: transparent;
+	color: var(--muted-ink);
+	text-align: start;
+	cursor: pointer;
+}
+
+.filterTab:hover,
+.filterTab[aria-pressed='true'] {
+	color: var(--azure);
+}
+
+.filterTab[aria-pressed='true'] {
+	border-bottom-color: currentColor;
+	font-weight: 700;
+}
+
+.sectionsContainer {
+	display: grid;
+	gap: clamp(3rem, 8vw, 6rem);
+}
+
+.subSection {
+	min-width: 0;
+}
+
+.subHeader {
+	padding-bottom: clamp(1.1rem, 3vw, 1.75rem);
+}
+
+.subTag {
+	display: block;
+	margin-bottom: 0.65rem;
+	color: var(--azure);
+}
+
+.subTitle {
+	margin: 0;
+	font-size: clamp(2rem, 5vw, 3.65rem);
+}
+
+.grid {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: clamp(1.5rem, 4vw, 3rem);
+}
+
+.card {
+	display: flex;
+	flex-direction: column;
+	min-width: 0;
+	border-bottom: 1px solid var(--rule);
+}
+
+/* Picture plates: a shared paper mat behind the existing device frames. */
+.mobileCardImageWrapper,
+.terminalCardImageWrapper,
+.laptopCardImageWrapper {
+	display: block;
+	min-width: 0;
+	border: 1px solid var(--rule);
+	background: var(--paper-deep);
+	color: var(--ink);
+	text-decoration: none;
+}
+
+.mobileCardImageWrapper {
+	--plate-height: clamp(22rem, 43vw, 26rem);
+}
+
+.mobileCardImageWrapper:hover,
+.terminalCardImageWrapper:hover,
+.laptopCardImageWrapper:hover {
+	border-color: var(--azure);
+}
+
+.mobileDeviceBar,
+.terminalDeviceBar,
+.laptopDeviceBar {
+	display: flex;
+	justify-content: space-between;
+	align-items: baseline;
+	gap: 0.8rem;
+	padding: 0.55rem 0.75rem;
+	border-bottom: 1px solid var(--rule);
+	background: var(--paper-raised);
+	font: 500 0.6875rem/1.4 var(--font-mono);
+}
+
+.mobileDeviceBadge,
+.terminalDeviceBadge,
+.laptopDeviceBadge {
+	flex: none;
+	color: var(--azure);
+	letter-spacing: 0.04em;
+}
+
+.mobileDeviceStatus,
+.terminalDeviceStatus,
+.laptopDeviceStatus {
+	min-width: 0;
+	overflow: hidden;
+	color: var(--muted-ink);
+	white-space: nowrap;
+	text-overflow: ellipsis;
+}
+
+.mobileFrameContainer,
+.terminalFrameContainer,
+.laptopFrameContainer,
+.mobilePreviewWrapper,
+.terminalPreviewWrapper,
+.laptopPreviewWrapper {
+	display: grid;
+	place-items: center;
+	min-width: 0;
+	height: var(--plate-height);
+	padding: var(--frame-padding);
+}
+
+.phoneMockup {
+	position: relative;
+	height: calc(var(--plate-height) - var(--frame-padding) * 2);
+	aspect-ratio: 9 / 19.5;
+	overflow: hidden;
+	border: 3px solid var(--ink);
+	border-radius: 0.85rem;
+	background: var(--ink);
+}
+
+.phoneSpeaker {
+	position: absolute;
+	z-index: 1;
+	inset: 0 auto auto 50%;
+	translate: -50% 0;
+	width: 27%;
+	height: 0.3rem;
+	border-radius: 0 0 0.3rem 0.3rem;
+	background: var(--ink);
+}
+
+.phoneScreen {
+	position: relative;
+	height: 100%;
+}
+
+.laptopMockup,
+.terminalMockup {
+	width: min(100%, 32rem);
+	min-width: 0;
+}
+
+.laptopScreen,
+.terminalMockup {
+	border: 1px solid var(--ink);
+	border-radius: 0.32rem;
+	background: var(--ink);
+	color: var(--paper);
+}
+
+.laptopBrowserBar,
+.terminalWindowBar {
+	display: flex;
+	align-items: center;
+	gap: 0.45rem;
+	min-width: 0;
+	padding: 0.35rem 0.5rem;
+	font: 500 0.625rem/1.25 var(--font-mono);
+}
+
+.chromeDots {
+	display: flex;
+	gap: 0.2rem;
+}
+
+.dot {
+	width: 0.25rem;
+	height: 0.25rem;
+	border-radius: 50%;
+	background: var(--rule);
+}
+
+.dot:first-child {
+	background: var(--azure-art);
+}
+
+.terminalWindowTitle,
+.laptopUrlBar {
+	flex: 1;
+	min-width: 0;
+	overflow: hidden;
+	white-space: nowrap;
+	text-overflow: ellipsis;
+}
+
+.terminalWindowBadge {
+	flex: none;
+}
+
+.laptopDisplay,
+.terminalDisplay {
+	position: relative;
+	aspect-ratio: 16 / 9;
+	background: var(--ink);
+}
+
+.laptopBase {
+	height: 0.25rem;
+	border-radius: 0 0 0.4rem 0.4rem;
+	background: var(--ink);
+}
+
+.mobileProjectImage,
+.laptopProjectImage,
+.terminalProjectImage {
+	display: block;
+	width: 100%;
+	height: 100%;
+	object-fit: contain;
+}
+
+/* Folio captions and project actions */
+.cardContent {
+	display: flex;
+	flex: 1;
+	flex-direction: column;
+	min-width: 0;
+	padding: 0.95rem 0 0.8rem;
+}
+
+.cardMeta {
+	display: flex;
+	justify-content: space-between;
+	gap: 0.5rem;
+	margin-bottom: 0.5rem;
+}
+
+.cardId {
+	color: var(--azure);
+}
+
+.cardTypeBadge {
+	color: var(--muted-ink);
+}
+
+.cardTitle {
+	margin: 0 0 0.55rem;
+	font-size: clamp(1.65rem, 3.25vw, 2.55rem);
+}
+
+.cardDescription {
+	margin: 0 0 0.75rem;
+	color: var(--muted-ink);
+	line-height: 1.55;
+	overflow-wrap: anywhere;
+}
+
+.techs,
+.links {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.25rem 1rem;
+}
+
+.techBadge {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.35rem;
+	min-width: 0;
+	color: var(--muted-ink);
+	font: var(--index-font);
+	overflow-wrap: anywhere;
+}
+
+.cardFooter {
+	margin-top: auto;
+	padding-top: 0.6rem;
+}
+
+.link,
+.demoLink,
+.editBtn,
+.deleteBtn {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.45rem;
+	min-height: 44px;
+	color: var(--ink);
+	font: var(--index-font);
+	text-underline-offset: 0.22em;
+}
+
+.demoLink,
+.link:hover,
+.editBtn:hover {
+	color: var(--azure);
+}
+
+.demoLink:hover {
+	color: var(--ink);
+}
+
+.editBtn,
+.deleteBtn {
+	padding-inline: 0.55rem;
+	border: 1px solid var(--rule-strong);
+	background: var(--paper-raised);
+	cursor: pointer;
+}
+
+.deleteBtn:hover {
+	background: var(--paper-deep);
+	border-color: var(--ink);
+}
+
+.empty {
+	display: grid;
+	justify-items: start;
+	gap: 0.65rem;
+	padding: clamp(1rem, 4vw, 2rem);
+	border: 1px solid var(--rule);
+	background: var(--paper-raised);
+	color: var(--muted-ink);
+}
+
+.empty svg {
+	width: 1.6rem;
+	height: 1.6rem;
+	color: var(--azure);
+}
+
+.empty p {
+	margin: 0;
+}
+
+/* Editor and admin access, kept within the normal page flow. */
+.liveRegion,
+.adminError,
+.error,
+.label,
+.previewLabel,
+.uploadOr {
+	font: var(--index-font);
+}
+
+.liveRegion:not(:empty),
+.adminLogin,
+.addBtn {
+	margin-top: 1rem;
+}
+
+.liveRegion {
+	color: var(--muted-ink);
+}
+
+.adminLogin,
+.formContainer {
+	padding: clamp(1rem, 3vw, 1.75rem);
+	border: 1px solid var(--rule);
+	border-top: 2px solid var(--azure);
+	background: var(--paper-raised);
+}
+
+.adminLogin {
+	max-width: 22rem;
+}
+
+.formContainer {
+	margin-bottom: clamp(2rem, 5vw, 4rem);
+}
+
+.formModeSelector,
+.formActions {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.5rem;
+}
+
+.formModeSelector {
+	margin-bottom: 1.5rem;
+}
+
+.form,
+.formGroup,
+.formGrid,
+.uploadBox,
+.previewContainer {
+	display: grid;
+	min-width: 0;
+	gap: 0.5rem;
+}
+
+.form,
+.formGrid {
+	gap: 1.15rem;
+}
+
+.formGrid {
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.formTitle {
+	margin: 0;
+	font-size: clamp(1.65rem, 4vw, 2.65rem);
+}
+
+.label,
+.previewLabel,
+.uploadOr {
+	color: var(--muted-ink);
+}
+
+.input,
+.inputCompact,
+.adminInput,
+.select,
+.textarea {
+	width: 100%;
+	min-width: 0;
+	min-height: 44px;
+	padding: 0.6rem 0.75rem;
+	border: 1px solid var(--rule-strong);
+	border-radius: 0;
+	color: var(--ink);
+	background: var(--paper);
+	font: inherit;
+}
+
+.proyectos :is(input, textarea)::placeholder {
+	color: var(--muted-ink);
+}
+
+.textarea {
+	resize: vertical;
+}
+
+.uploadBox,
+.previewContainer {
+	padding: 0.75rem;
+	border: 1px solid var(--rule);
+	background: var(--paper-deep);
+}
+
+.fileInput,
+.phoneCamera,
+.laptopCamera,
+.laptopNotch {
+	display: none;
+}
+
+.uploadTriggerBtn,
+.submitBtn {
+	justify-self: start;
+}
+
+.checkboxGroup {
+	padding-block: 0.2rem;
+}
+
+.checkboxLabel {
+	display: flex;
+	align-items: flex-start;
+	gap: 0.6rem;
+	cursor: pointer;
+}
+
+.checkbox {
+	flex: none;
+	width: 1rem;
+	height: 1rem;
+	margin-top: 0.275rem;
+	accent-color: var(--azure);
+}
+
+.addBtn,
+.modeBtn,
+.uploadTriggerBtn,
+.submitBtn,
+.cancelBtn {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.55rem;
+	min-height: 44px;
+	max-width: 100%;
+	padding: 0.5rem 0.8rem;
+	border: 1px solid var(--rule-strong);
+	background: var(--paper-raised);
+	color: var(--ink);
+	font: var(--index-font);
+	text-align: start;
+	overflow-wrap: anywhere;
+	cursor: pointer;
+}
+
+.modeBtnActive,
+.submitBtn {
+	border-color: var(--ink);
+	background: var(--ink);
+	color: var(--paper);
+}
+
+.proyectos button:not(:disabled):is(.addBtn, .modeBtn, .uploadTriggerBtn, .submitBtn, .cancelBtn):hover {
+	border-color: var(--azure);
+	background: var(--azure);
+	color: var(--paper-raised);
+}
+
+.proyectos :disabled {
+	opacity: 0.62;
+	cursor: not-allowed;
+}
+
+.adminError,
+.error {
+	margin: 0;
+	padding-inline-start: 0.6rem;
+	border-inline-start: 2px solid currentColor;
+	color: var(--ink);
+}
+
+.adminError {
+	margin-top: 0.6rem;
+}
+
+@media (max-width: 740px) {
+	.proyectos {
+		--plate-height: clamp(15.5rem, 61vw, 22rem);
+	}
+
+	.grid,
+	.formGrid {
+		grid-template-columns: minmax(0, 1fr);
+	}
+}
